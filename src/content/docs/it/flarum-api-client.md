@@ -2,10 +2,10 @@
 title: Client API per Flarum
 description: Un ponte tra il tuo progetto e Flarum
 badge: Libreria PHP
+logo: /flarum-api-client/flarum-api-client.png
 tone: primary
 ---
 
-![flarum-api-client.png](/flarum-api-client/flarum-api-client.png)
 [![LUltima versione stabile](https://poser.pugx.org/maicol07/flarum-api-client/v)](https://packagist.org/packages/maicol07/flarum-api-client) [![Download totali](https://poser.pugx.org/maicol07/flarum-api-client/downloads)](https://packagist.org/packages/maicol07/flarum-api-client) [![Ultima versione instabile](https://poser.pugx.org/maicol07/flarum-api-client/v/unstable)](https://packagist.org/packages/maicol07/flarum-api-client) [![Licenza](https://poser.pugx.org/maicol07/flarum-api-client/license)](https://packagist.org/packages/maicol07/flarum-api-client)
 
 Flarum API Client è un generico client API PHP che può essere utilizzato in qualsiasi progetto. Puoi semplicemente includere questo pacchetto come dipendenza dal tuo progetto per utilizzarlo.

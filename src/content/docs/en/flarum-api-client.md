@@ -2,12 +2,11 @@
 title: Flarum API Client
 description: A PHP client to interact with Flarum REST API
 badge: PHP library
+logo: /flarum-api-client/flarum-api-client.png
 tone: primary
 ---
 
 <div class="center">
-  
-  <img alt="flarum-api-client.png" src="/flarum-api-client/flarum-api-client.png" width="450">
   
 [![Latest Stable Version](https://poser.pugx.org/maicol07/flarum-api-client/v)](https://packagist.org/packages/maicol07/flarum-api-client) [![Total Downloads](https://poser.pugx.org/maicol07/flarum-api-client/downloads)](https://packagist.org/packages/maicol07/flarum-api-client) [![Latest Unstable Version](https://poser.pugx.org/maicol07/flarum-api-client/v/unstable)](https://packagist.org/packages/maicol07/flarum-api-client) [![License](https://poser.pugx.org/maicol07/flarum-api-client/license)](https://packagist.org/packages/maicol07/flarum-api-client)
 </div>

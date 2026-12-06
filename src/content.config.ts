@@ -61,6 +61,8 @@ export const collections = {
 				badge: z.string().optional(),
 				/** Hero container color role. */
 				tone: z.enum(['primary', 'tertiary', 'neutral']).default('primary'),
+				/** Project logo (public path) shown in the hero instead of the decorative shape. */
+				logo: z.string().optional(),
 				/** Appends the project's changelog to the page. */
 				changelog: z.enum(PROJECTS).optional(),
 			}),

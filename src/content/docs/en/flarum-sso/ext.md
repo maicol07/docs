@@ -2,12 +2,12 @@
 title: Flarum SSO Extension
 description: "Single Sign On for Flarum: a bridge between your forum and your auth system."
 badge: Flarum extension
+logo: /flarum-sso/flarum_sso.png
 tone: primary
 changelog: flarum-ext-sso
 ---
 
 <div class="center">
-  <img src="/flarum-sso/flarum_sso.png" alt="Flarum SSO">
 
 [![Latest Stable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Total Downloads](https://poser.pugx.org/maicol07/flarum-ext-sso/downloads)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Latest Unstable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v/unstable)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![License](https://poser.pugx.org/maicol07/flarum-ext-sso/license)](https://packagist.org/packages/maicol07/flarum-ext-sso) 
   

@@ -345,6 +345,22 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 .m3-page-hero-copy {
 	position: relative;
+	flex: 1;
+}
+.m3-page-hero:has(.m3-hero-logo) {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+}
+/* Logo tile: logos are drawn for light backgrounds (some have black text), so the tile stays light in both themes. */
+.m3-hero-logo {
+	order: 1;
+	flex: none;
+	width: 13rem;
+	padding: 1rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	color-scheme: light;
+	background: var(--md-sys-color-surface-container-lowest);
 }
 .m3-page-hero h1 {
 	margin: 1rem 0 0.75rem;
@@ -373,6 +389,16 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	.m3-page-hero {
 		padding: 1.5rem;
 		border-radius: 32px 32px 32px 10px;
+	}
+	.m3-page-hero:has(.m3-hero-logo) {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+	.m3-hero-logo {
+		order: 0;
+		width: 9rem;
+		padding: 0.75rem;
 	}
 	.m3-hero-deco {
 		width: 140px;
