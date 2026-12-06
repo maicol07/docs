@@ -9,7 +9,7 @@ changelog: flarum-ext-sso
 <div class="center">
   <img src="/flarum-sso/flarum_sso.png" alt="Flarum SSO">
 
-![Supports latest Flarum version?](https://flarum-badge-api.davwheat.dev/v1/compat-latest/maicol07/flarum-ext-sso) [![Latest Stable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Total Downloads](https://poser.pugx.org/maicol07/flarum-ext-sso/downloads)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Latest Unstable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v/unstable)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![License](https://poser.pugx.org/maicol07/flarum-ext-sso/license)](https://packagist.org/packages/maicol07/flarum-ext-sso) 
+[![Latest Stable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Total Downloads](https://poser.pugx.org/maicol07/flarum-ext-sso/downloads)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![Latest Unstable Version](https://poser.pugx.org/maicol07/flarum-ext-sso/v/unstable)](https://packagist.org/packages/maicol07/flarum-ext-sso) [![License](https://poser.pugx.org/maicol07/flarum-ext-sso/license)](https://packagist.org/packages/maicol07/flarum-ext-sso) 
   
 This extension equips Flarum with [Single Sign On (shortly SSO)](https://en.wikipedia.org/wiki/Single_sign-on). Basically, this extension will act as a bridge between Flarum and your SSO/Auth system. The extension is useful if you run Flarum on a subdomain but you want to use the login mechanism of your main website.
 </div>
