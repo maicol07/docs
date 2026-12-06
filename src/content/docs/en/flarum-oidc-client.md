@@ -17,20 +17,20 @@ This extension enables users to login with an OpenID Connect (OIDC) provider. Th
 This is a [Premium](https://extiverse.com/terms/premium-extensions) extension, not a free one. You can buy a license to use it in your Flarum through [Extiverse](https://extiverse.com/extension/maicol07/flarum-oidc-client)
 :::
 
-### Why premium
+## Why premium
 Mostly for three reasons:
 1. You can connect to any auth system, written in any language, as long as they are compliant with the OpenID Connect specs. My other [SSO extension](/en/flarum-sso/ext), which is free, allows you to connect to any auth system written in PHP.
 2. It requires only configuration in the admin panel and zero code. The SSO extension requires integration with your auth system through plugins in addition to extension configuration. 
 3. If you want to use your auth system for other services/apps, OIDC is more reliable than my other SSO extension, since it adopts to an SSO standard other apps use.
 
-### Screenshots
+## Screenshots
 | Screen | Screenshot |
 |---|---|
 | Button in login modal | ![login_modal.png](/flarum-oidc-client/login_modal.png) |
 | Buttons in user settings (non-SSO mode) | ![settings_buttons_oauth.png](/flarum-oidc-client/settings_buttons_oauth.png) |
 | Buttons in user settings (SSO mode) | ![settings_buttons_sso.png](/flarum-oidc-client/settings_buttons_sso.png) |
 
-### Tested providers
+## Tested providers
 > Note: This list is not exhaustive. Other generic OIDC providers should work as well.
 If you have tested this library with a provider not listed here, please contact me to add it here.
 
