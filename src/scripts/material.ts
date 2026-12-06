@@ -45,3 +45,18 @@ export function bindMenu(menu: HTMLElement, opener: HTMLElement): void {
 		wasOpen = false;
 	});
 }
+
+// Expressive Code copy buttons (see src/ec-copy-button.mjs): EC's script only binds native buttons.
+document.addEventListener('click', async (event) => {
+	const button = (event.target as Element | null)?.closest<HTMLElement>('.expressive-code .copy md-gb-icon-button');
+	if (!button?.dataset.code) return;
+	// EC encodes newlines as U+007F to keep them in the attribute.
+	await navigator.clipboard.writeText(button.dataset.code.replaceAll('\u007f', '\n'));
+	const live = button.parentElement!.querySelector('[aria-live]')!;
+	live.textContent = button.dataset.copied ?? '';
+	button.classList.add('copied');
+	setTimeout(() => {
+		button.classList.remove('copied');
+		live.textContent = '';
+	}, 1500);
+});

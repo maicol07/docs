@@ -418,6 +418,22 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	border-radius: 24px;
 	overflow-x: auto;
 }
+/* Copy button (src/ec-copy-button.mjs): code surfaces are always dark, so resolve tokens in dark. */
+.expressive-code .copy md-gb-icon-button {
+	color-scheme: dark;
+}
+.expressive-code .copy md-gb-icon-button:not(.copied) .m3-copy-done,
+.expressive-code .copy md-gb-icon-button.copied .m3-copy-idle {
+	display: none;
+}
+/* Announcement only: the check icon is the visual feedback. */
+.expressive-code .copy [aria-live] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
 .starlight-aside {
 	border: 0;
 	border-radius: var(--md-sys-shape-corner-xl);

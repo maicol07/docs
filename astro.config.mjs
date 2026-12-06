@@ -8,6 +8,7 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
 import { legalSections } from './src/legal-sections.mjs';
+import { m3CopyButton } from './src/ec-copy-button.mjs';
 
 /** Old unprefixed English paths (pre-`/en/` builds) → their `/en/` equivalents. */
 const legacyRedirects = Object.fromEntries(
@@ -51,6 +52,7 @@ export default defineConfig({
 			expressiveCode: {
 				themes: ['github-dark-default'],
 				styleOverrides: { borderRadius: '24px', codeFontFamily: "'Roboto Mono', ui-monospace, monospace" },
+				plugins: [m3CopyButton],
 			},
 			customCss: [
 				'@fontsource-variable/google-sans-flex/full.css',
