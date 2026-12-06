@@ -402,6 +402,20 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 
 /* ---------- Markdown content ---------- */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+	margin-top: 3.5rem;
+}
+/* Section marker: a small primary M3 shape leading each h2. */
+.sl-markdown-content h2::before {
+	content: '';
+	display: inline-block;
+	width: 0.5em;
+	height: 0.5em;
+	margin-inline-end: 0.4em;
+	vertical-align: 0.1em;
+	border-radius: 0.25em 0.25em 0.25em 0.06em;
+	background: var(--md-sys-color-primary);
+}
 .sl-markdown-content h2 {
 	font-size: 2rem;
 	font-weight: 700;
