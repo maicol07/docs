@@ -45,7 +45,7 @@ export default defineConfig({
 				styleOverrides: { borderRadius: '24px', codeFontFamily: "'Roboto Mono', ui-monospace, monospace" },
 			},
 			customCss: [
-				'@fontsource-variable/roboto-flex/full.css',
+				'@fontsource-variable/google-sans-flex/full.css',
 				'@fontsource/roboto-mono/400.css',
 				'@fontsource/anta/400.css',
 				'@material/web/labs/gb/styles/m3.css',

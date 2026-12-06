@@ -1,7 +1,7 @@
 /* Bridges Starlight onto the M3 tokens (--md-sys-*), generated from the seed in src/theme.ts. */
 
 :root {
-	--md-ref-typeface-plain: 'Roboto Flex Variable', 'Roboto Flex', Roboto, system-ui, sans-serif;
+	--md-ref-typeface-plain: 'Google Sans Flex Variable', 'Google Sans Flex', system-ui, sans-serif;
 	--md-ref-typeface-brand: var(--md-ref-typeface-plain);
 	color-scheme: light dark;
 }
