@@ -169,7 +169,8 @@ If Maicol07 has received your information to provide technical support, that inf
 Analytical data collected with your consent is stored for statistical purposes and is not deleted during the removal of your personal data and user account. Analytical data cannot be associated with a specific user after the account has been deleted.
 
 Data that does not contain personal data (e.g. security data and aggregated analytical data) is retained as long as it is useful for the purpose for which it was collected.
-Security
+
+## Security
 
 We apply strict security measures to protect the confidentiality, integrity and availability of personal data during transfer, storage or processing.
 

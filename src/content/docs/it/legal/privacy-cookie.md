@@ -169,7 +169,8 @@ Se Maicol07 ha ricevuto i dati dell’utente per fornire assistenza tecnica, tal
 I dati analitici raccolti con il consenso dell’utente vengono conservati per scopi statistici e non vengono eliminati durante la rimozione dei dati personali e dell’account utente. I dati analitici non possono essere associati a un utente specifico dopo che l’account è stato eliminato.
 
 I dati che non contengono dati personali (ad es. dati relativi alla sicurezza e dati analitici aggregati) vengono conservati fintantoché sono utili allo scopo per il quale sono stati raccolti.
-Sicurezza
+
+## Sicurezza
 
 Applichiamo strette misure di sicurezza per proteggere la riservatezza, l’integrità e la disponibilità dei dati personali durante il trasferimento, l’archiviazione o l’elaborazione degli stessi.
 
