@@ -515,13 +515,6 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 .right-sidebar {
 	border-inline-start: 0;
 }
-.m3-toc .m3-nav {
-	padding: 0;
-}
-.m3-toc .m3-nav-item {
-	min-height: 2.25rem;
-	font: var(--md-sys-typescale-body-md);
-}
 .m3-mobile-toc {
 	position: fixed;
 	inset-inline-end: 1rem;

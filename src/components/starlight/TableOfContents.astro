@@ -7,9 +7,9 @@ const links = tocLinks(Astro.locals.starlightRoute);
 {
 	links.length > 0 && (
 		<m3-toc class="m3-toc">
-			<nav aria-labelledby="starlight__on-this-page">
+			<nav class="m3-nav" aria-labelledby="starlight__on-this-page">
 				<h2 id="starlight__on-this-page" class="m3-nav-overline">{Astro.locals.t('tableOfContents.onThisPage')}</h2>
-				<div class="list list-segmented m3-nav">
+				<div class="list list-segmented">
 					{links.map(({ slug, text, depth }) => (
 						<a href={`#${slug}`} class:list={['list-item ripple focus-ring-inner m3-nav-item', { 'm3-nav-nested': depth > 2 }]}>
 							<span class="list-item-content">{text}</span>
