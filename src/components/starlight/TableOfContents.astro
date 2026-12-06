@@ -1,0 +1,47 @@
+---
+import { tocLinks } from '../toc';
+
+const links = tocLinks(Astro.locals.starlightRoute);
+---
+
+{
+	links.length > 0 && (
+		<m3-toc class="m3-toc">
+			<nav class="m3-nav" aria-labelledby="starlight__on-this-page">
+				<h2 id="starlight__on-this-page" class="m3-nav-overline">{Astro.locals.t('tableOfContents.onThisPage')}</h2>
+				<div class="list list-segmented">
+					{links.map(({ slug, text, depth }) => (
+						<a href={`#${slug}`} class:list={['list-item ripple focus-ring-inner m3-nav-item', { 'm3-nav-nested': depth > 2 }]}>
+							<span class="list-item-content">{text}</span>
+						</a>
+					))}
+				</div>
+			</nav>
+		</m3-toc>
+	)
+}
+
+<script>
+	/** Scroll spy: marks the link of the last heading scrolled past. */
+	class M3Toc extends HTMLElement {
+		connectedCallback(): void {
+			const links = [...this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+			const headings = links
+				.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+				.filter((heading): heading is HTMLElement => heading !== null);
+			const update = (): void => {
+				// Anchor jumps land headings at the scroll padding (it depends on the nav height): count those as passed.
+				const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
+				const current = headings.findLast((heading) => heading.getBoundingClientRect().top < offset) ?? headings[0];
+				for (const link of links) {
+					const active = link.hash === `#${current?.id}`;
+					link.classList.toggle('checked', active);
+					link.toggleAttribute('aria-current', active);
+				}
+			};
+			addEventListener('scroll', update, { passive: true });
+			update();
+		}
+	}
+	customElements.define('m3-toc', M3Toc);
+</script>

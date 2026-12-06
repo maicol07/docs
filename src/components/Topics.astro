@@ -1,0 +1,20 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+interface Props {
+	class: string;
+}
+const { topics } = Astro.locals.starlightSidebarTopics;
+---
+
+<nav class:list={['m3-topics', Astro.props.class]} aria-label="Sections">
+	{
+		topics.map((topic) => (
+			<a href={topic.link} class:list={['m3-topic ripple focus-ring-inner', { checked: topic.isCurrent }]} aria-current={topic.isCurrent ? 'page' : undefined}>
+				{topic.icon && <Icon name={topic.icon} />}
+				{topic.label}
+				{topic.badge && <span class="m3-topic-badge">{topic.badge.text}</span>}
+			</a>
+		))
+	}
+</nav>

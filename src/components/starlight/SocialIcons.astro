@@ -1,0 +1,12 @@
+---
+import config from 'virtual:starlight/user-config';
+import { Icon } from '@astrojs/starlight/components';
+---
+
+{
+	config.social?.map(({ icon, label, href }) => (
+		<md-gb-icon-button size="sm" href={href} aria-label={label}>
+			<Icon name={icon} />
+		</md-gb-icon-button>
+	))
+}

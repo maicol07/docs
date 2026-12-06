@@ -1,0 +1,89 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+const { entry, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const { title, description, badge, tone, logo, packagist } = entry.data;
+
+/** poser.pugx.org shield path → alt text key. */
+const PACKAGIST_SHIELDS = [
+	['v', 'packagist.stable'],
+	['downloads', 'packagist.downloads'],
+	['v/unstable', 'packagist.unstable'],
+	['license', 'packagist.license'],
+] as const;
+
+type Entries = StarlightRouteData['sidebar'];
+interface Crumb {
+	label: string;
+	href: string;
+}
+
+const firstHref = (entries: Entries): string =>
+	entries[0].type === 'link' ? entries[0].href : firstHref(entries[0].entries);
+
+/** Sidebar groups containing the current page, outermost first, each linking to its first page. */
+function groupTrail(entries: Entries): Crumb[] | null {
+	for (const item of entries) {
+		if (item.type === 'link') {
+			if (item.isCurrent) return [];
+		} else {
+			const inner = groupTrail(item.entries);
+			if (inner) return [{ label: item.label, href: firstHref(item.entries) }, ...inner];
+		}
+	}
+	return null;
+}
+const trail = groupTrail(sidebar) ?? [];
+
+/** Links of the sidebar group holding the current page. */
+function siblingLinks(entries: Entries): Extract<Entries[number], { type: 'link' }>[] | null {
+	const links = entries.filter((item) => item.type === 'link');
+	if (links.some((item) => item.isCurrent)) return links;
+	for (const item of entries) {
+		const inner = item.type === 'group' ? siblingLinks(item.entries) : null;
+		if (inner) return inner;
+	}
+	return null;
+}
+const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) : [];
+---
+
+<nav class="m3-breadcrumb m3-desktop-only" aria-label="Breadcrumb">
+	<a href={siteTitleHref}>Docs</a>
+	{trail.map(({ label, href }) => (<><span aria-hidden="true">/</span><a href={href}>{label}</a></>))}
+	<span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+</nav>
+<md-chip-set class="m3-breadcrumb-chips m3-mobile-only" aria-label="Breadcrumb">
+	{trail.map(({ label, href }) => <md-assist-chip label={label} href={href}></md-assist-chip>)}
+</md-chip-set>
+
+<section class={`m3-page-hero m3-tone-${tone}`} data-rise>
+	{logo ? (
+		<img class="m3-hero-logo" src={logo} alt="" />
+	) : (
+		<svg class="m3-hero-deco" width="220" height="220" viewBox="0 0 48 48" aria-hidden="true">
+			<g><circle cx="16" cy="16" r="12"></circle><circle cx="32" cy="16" r="12"></circle><circle cx="16" cy="32" r="12"></circle><circle cx="32" cy="32" r="12"></circle></g>
+		</svg>
+	)}
+	<div class="m3-page-hero-copy">
+		{badge && <span class="m3-label-badge">{badge}</span>}
+		<h1 id="_top">{title}</h1>
+		{description && <p>{description}</p>}
+		{packagist && (
+			<a class="m3-hero-shields" href={`https://packagist.org/packages/${packagist}`}>
+				{PACKAGIST_SHIELDS.map(([path, key]) => (
+					<img src={`https://poser.pugx.org/${packagist}/${path}`} alt={Astro.locals.t(key)} height="20" />
+				))}
+			</a>
+		)}
+		{legalDocs.length > 1 && (
+			<nav class="m3-legal-docs" aria-label={trail.at(-1)?.label}>
+				{legalDocs.map(({ label, href, isCurrent }) => (
+					<md-gb-button href={href} size="sm" color={isCurrent ? 'filled' : 'outlined'} aria-current={isCurrent ? 'page' : undefined}>
+						{label}
+					</md-gb-button>
+				))}
+			</nav>
+		)}
+	</div>
+</section>

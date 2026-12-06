@@ -1,0 +1,47 @@
+---
+interface Props {
+	/** One label per child <TabItem>, in order. */
+	labels: string[];
+	label: string;
+}
+const { labels, label } = Astro.props;
+---
+
+<!-- Mockup style: a connected button group switching the panels below it. -->
+<m3-tabs class="m3-tabs">
+	<div class="m3-button-group not-content" role="group" aria-label={label}>
+		{
+			labels.map((text, index) => (
+				<md-gb-button type="toggle" color="filled" size="sm" selected={index === 0 || undefined}>
+					{text}
+				</md-gb-button>
+			))
+		}
+	</div>
+	<slot />
+</m3-tabs>
+
+<script>
+	import { singleSelect, withViewTransition } from '../scripts/motion';
+
+	class M3Tabs extends HTMLElement {
+		connectedCallback(): void {
+			const group = this.querySelector<HTMLElement>('.m3-button-group')!;
+			const buttons = [...group.querySelectorAll<HTMLElement>('md-gb-button')];
+			const panels = [...this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]')];
+			const prefix = `m3-tabs-${crypto.randomUUID().slice(0, 8)}`;
+			panels.forEach((panel, index) => {
+				panel.id = `${prefix}-panel-${index}`;
+				buttons[index].id = `${prefix}-tab-${index}`;
+				buttons[index].setAttribute('aria-controls', panel.id);
+				panel.setAttribute('aria-labelledby', buttons[index].id);
+				panel.hidden = index !== 0;
+			});
+			singleSelect(group, (button) => {
+				const active = buttons.indexOf(button);
+				withViewTransition(() => panels.forEach((panel, index) => (panel.hidden = index !== active)));
+			});
+		}
+	}
+	customElements.define('m3-tabs', M3Tabs);
+</script>

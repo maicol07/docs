@@ -1,0 +1,176 @@
+---
+title: PHP Plugin
+description: PHP Plugin for Flarum SSO Extension
+badge: Plugin
+tone: primary
+changelog: flarum-sso-php-plugin
+---
+
+import PayPalButton from "../../../../../components/PayPalButton.astro";
+
+## Requirements
+- PHP 7.3+
+- [Flarum SSO Extension](https://github.com/maicol07/flarum-ext-sso) installed on your Flarum
+
+## Pre-installation
+You need to create a random token (for security purposes it is better if this is long 40 characters, you can use [this tool](https://passgen.co/?pw=40&a=1) to make one) and put it into the `api_keys` table of your Flarum database.
+You only need to set the `key` column and the `user_id` one. In the first one write your new generated token and in the latter your admin user id.
+
+## Installation
+The only supported way to install this plugin is through [Composer](https://getcomposer.org):
+```
+composer require maicol07/flarum-sso-plugin
+```
+
+#### ⚠️ PHP versions support/drop notice
+PHP versions will be supported until its [EOL](https://www.php.net/supported-versions.php).
+If Flarum core changes PHP version before the official EOL, I'll update too the version accordingly to what they have chosen.
+
+## Upgrading
+Update composer packages as usual:
+```
+composer update
+```
+There may be some breaking changes in the update you are trying to install, so check the following version-specific upgrade notes to check how to handle these:
+
+- [Version-specific upgrade notes](/en/flarum-sso/plugins/php/upgrade)
+
+## Configuration
+I suggest you to follow the examples in the example folder along with the following steps. API documentation can be found [here](https://maicol07.github.io/flarum-sso-php-plugin/) or inside the `src/Flarum.php` class.
+
+Basically, you need to do this:
+1. Create a Flarum object with your configuration. See [here](#options) for options explanation.
+```php
+use Maicol07\SSO\Flarum;
+
+$flarum = new Flarum($options);
+```
+:::note
+`$options` is an associative array with the options listed below
+:::
+
+2. Create the flarum user object.
+```php
+use Maicol07\SSO\User;
+
+$user = $flarum->user($username) // Create the user object if it doesn't exists with the user method
+
+// Retrieve the user object with the user method **after** its creation
+$user_alias = $flarum->user(); // $user_alias contains the same object stored in $user
+```
+:::note
+`$username` is a string (the username of the user)
+`$flarum` is the Flarum object created in the previous step
+:::
+
+3. Now, time to fill in some user details.
+```php
+$flarum_user->attributes->email = 'user@example.com';
+$flarum_user->attributes->password = 'userpassword';
+```
+You can check other attributes in the [API Docs](http://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User/Attributes.html) or via your IDE autocompletion. Note that extensions may add other attributes that are not listed natively.
+
+4. If you want to use an addon, such as the Groups one, let's add it to the Flarum object and setup some groups for the user:
+```php
+use Maicol07\Flarum\SSO\Addons\Groups;
+
+$flarum->loadAddon(Groups::class);
+$flarum->setAddonProperties(Groups::class, ['set_groups_admins' => true]); // if the addon has some attributes they can be added through this method
+$flarum_user->relationships->groups = ['group1', 'group2']
+```
+Like the attributes, there can be other relationships (that do not require an addon)
+
+5. Do your action (login, logout or delete). There is a method in this lib for any of these actions. (Check the User methods in the [api docs](http://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User.html) (check the Traits for additional methods you can use))
+```php
+$flarum_user->login();
+```
+
+## Options
+Here are explained the options of the plugin.
+- **`url` - Flarum URL**: This is the URL of your Flarum public folder (the URL where you can see your Flarum)
+- **`root_domain` - Root domain**: The domain of the root website (the SSO one, see [here]() for exceptions)
+- **`api_key` - API Key**: The API key you have added in [pre-installation steps](#pre-installation).
+- **`password_token` - Password Token**: Just a random string to encrypt Flarum passwords (you can use [this tool](https://passgen.co/?pw=32&sy=0) to generate one)
+- **`remember` - Remember user**: Optional. This is set by default to `false`. It indicates if the token must be remembered across sessions or not (session periods are decided by Flarum. Currently they are 5 years with remembered session, else 1 hour renewable each time the user visits Flarum).
+- **`verify_ssl` - Verify SSL**: Optional. This is set by default to `true`. Set this to `false` ONLY if you don't have an SSL certificate or you're developing on your local server such as XAMPP. You can also set this to the path of an SSL certificate.  More details on https://docs.guzzlephp.org/en/stable/request-options.html#verify.
+- **`cookies_prefix` - Prefix for cookies name**: String to prefix the cookie name when creating remember/auth tokens. Default: "flarum"
+
+## Available Addons
+### Groups (Bundled)
+This addon is bundled into the plugin. So no installation required, only add it via the `loadAddon` method and set its attribuetes, if required.
+
+Feature: Sync groups of your Auth system with Flarum.
+
+### JWT (Premium)
+This addon is premium, which means that requires an active subscription to be used.
+
+Feature: Use JWT (Json Web Token) instead of standard API Auth in order to gain more security during the authentication procedure.
+
+#### Attributes
+- **`key`**: Random base64 encoded key to sign the JWT. You can generate one with this tool: [Cryptokey](https://github.com/AndrewCarterUK/CryptoKey)
+- **`signer`**: Algorithm used to sign the JWT. This can be **an object** of any of the algorithm classes defined under the `Lcobucci\JWT\Signer\Hmac` namespace. Some accepted classes examples:
+	- `Lcobucci\JWT\Signer\Hmac\Sha256` (default; fastest on x86 system)
+  - `Lcobucci\JWT\Signer\Hmac\Sha384`
+  - `Lcobucci\JWT\Signer\Hmac\Sha512` (stronger, fastest on x64 systems, slower on x86 ones)
+
+#### Pricing
+You can pay with your preferred gateway.
+- PayPal supports PayPal balance and Credict Cards
+- Stripe supports Credit Cards and Bank Transfer (in some countries).
+<div class="payment-tables">
+  <div>
+    
+##### Monthly
+| Gateway name    | Stripe | PayPal |   |   |
+|-----------------|--------|--------|---|---|
+| Price           | 2,99 € | 2,99 € |   |   |
+| Commissions     | 5%     | 10%    |   |   |
+| Total Price     | 3,15 € | 3,29 € |   |   |
+| Payment buttons | <md-gb-button href="https://buy.stripe.com/dR63ev6sw2rG11ucMR" color="filled" size="sm">Pay with Stripe</md-gb-button> | <PayPalButton planId="P-7AU990618B947911AL6MESUI" product="Flarum SSO JWT Addon (monthly)" /> |  |   |
+
+  </div>
+  <div>
+    
+##### Yearly
+| Gateway name    | Stripe  | PayPal  |   |   |
+|-----------------|---------|---------|---|---|
+| Price           | 29,99 € | 29,99 € |   |   |
+| Commissions     | 5%      | 10%     |   |   |
+| Total Price     | 31,49 € | 32,99 € |   |   |
+| Payment buttons | <md-gb-button href="https://buy.stripe.com/28o6qH7wAc2g4dG9AG" color="filled" size="sm">Pay with Stripe</md-gb-button> |   <PayPalButton planId="P-47045520B5221874ML6MER7Y" product="Flarum SSO JWT Addon (yearly)" /> |   |
+
+  </div>
+</div>
+
+:::note
+Before buying read the [Pricing notes](#pricing-notes)!
+:::
+
+### Pricing notes
+<small><i>Buying an addon includes proritary support via chat (1h/year) and proritary feature requests (1/year). The addon is valid only for one website (if you want to use this for multiple websites, you have to buy it again). Buying an addon multiple times will allow you to sum the addon features (for example, you buy 2 times an addon: you will be able to install the addon on two websites and you will get 2 hours/year of prioritary support via chat and 2 proritary feature requests/year) </i></small>
+
+:::caution
+If you want to cancel the subscription you can do it via your PayPal account if you paid with PayPal. Otherwise, check if there is an unsubscribe link in your stripe subscription confirmation email or contact the developer from his [website](https://maicol07.it) (chat in the bottom-right corner or contact form)
+:::
+
+## Troubleshooting
+### SSO and Flarum on subdomains
+If you have an SSO system located on a subdomain (for example account.example.com) and your Flarum installed on another subdomain (`forum.example.com`) you must set the `root_domain` option to the root domain (example.com), not the subdomain (account.example.com). While this is possible, it's not possible to get this extension working on two different domains (example.com, example2.com) due to cookies limitation ([see here for more info](https://stackoverflow.com/a/6761443))
+
+### Login fails
+Do these checks (in order):
+1. Is your Flarum extension installed and enabled?
+Your setup must consist of these packages:
+- `maicol07/flarum-ext-sso` must be installed in Flarum
+- `maicol07/flarum_sso_plugin` must be installed in your auth system
+
+2. Check if there is the `flarum_token` cookie in your Flarum cookies. If yes, then check the first step (if not already done) and proceed to the next step. If not, you probably have set something wrong in your config/options.
+
+3. Check if your user credentials rules are compatible with Flarum ones. Detailed rules are listed in this issue: https://tracker.maicol07.it/issue/FSSOE-13
+Flarum won't login the user if the credentials don't satisfy these rules. It is suggested to enforce these rules (or strictier ones) in your auth system.
+
+4. If you're trying to login to Flarum with an user that existed before enabling SSO, you have to use the same Flarum password in your auth system. Otherwise, passwords will mismatch and login fails.
+
+## Links
+- [Github](https://github.com/maicol07/flarum-sso-php-plugin)
+- [API Docs](https://flarum-sso-php.api.docs.maicol07.it)

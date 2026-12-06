@@ -1,0 +1,34 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { tocLinks } from '../toc';
+
+const links = tocLinks(Astro.locals.starlightRoute);
+const label = Astro.locals.t('tableOfContents.onThisPage');
+---
+
+{
+	links.length > 0 && (
+		<m3-mobile-toc class="m3-mobile-toc print:hidden">
+			<md-gb-fab color="primary-container" aria-label={label} aria-haspopup="menu" data-fab>
+				<Icon name="list-format" />
+				<span>{label}</span>
+			</md-gb-fab>
+			<md-gb-menu popover class="m3-menu-above">
+				{links.map(({ slug, text }) => (
+					<md-gb-menu-item data-href={`#${slug}`}>{text}</md-gb-menu-item>
+				))}
+			</md-gb-menu>
+		</m3-mobile-toc>
+	)
+}
+
+<script>
+	import { bindMenu } from '../../scripts/material';
+
+	class M3MobileToc extends HTMLElement {
+		connectedCallback(): void {
+			bindMenu(this.querySelector<HTMLElement>('md-gb-menu')!, this.querySelector<HTMLElement>('md-gb-fab')!);
+		}
+	}
+	customElements.define('m3-mobile-toc', M3MobileToc);
+</script>

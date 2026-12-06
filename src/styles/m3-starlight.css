@@ -1,0 +1,928 @@
+/* Bridges Starlight onto the M3 tokens (--md-sys-*), generated from the seed in src/theme.ts. */
+
+:root {
+	--md-ref-typeface-plain: 'Google Sans Flex Variable', 'Google Sans Flex', system-ui, sans-serif;
+	--md-ref-typeface-brand: var(--md-ref-typeface-plain);
+	color-scheme: light dark;
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+/* Starlight swaps its gray scale per theme; light-dark() tokens make one mapping serve both. */
+:root,
+:root[data-theme='light'] {
+	--sl-font: var(--md-ref-typeface-plain);
+	--sl-font-mono: 'Roboto Mono', ui-monospace, monospace;
+	--sl-color-white: var(--md-sys-color-on-surface);
+	--sl-color-gray-1: var(--md-sys-color-on-surface);
+	--sl-color-gray-2: var(--md-sys-color-on-surface-variant);
+	--sl-color-gray-3: var(--md-sys-color-on-surface-variant);
+	--sl-color-gray-4: var(--md-sys-color-outline);
+	--sl-color-gray-5: var(--md-sys-color-outline-variant);
+	--sl-color-gray-6: var(--md-sys-color-surface-container-high);
+	--sl-color-gray-7: var(--md-sys-color-surface-container);
+	--sl-color-black: var(--md-sys-color-surface);
+	--sl-color-accent-low: var(--md-sys-color-primary-container);
+	--sl-color-accent: var(--md-sys-color-primary);
+	--sl-color-accent-high: var(--md-sys-color-on-primary-container);
+	--sl-color-text: var(--md-sys-color-on-surface);
+	--sl-color-text-accent: var(--md-sys-color-primary);
+	--sl-color-text-invert: var(--md-sys-color-on-primary);
+	--sl-color-bg: var(--md-sys-color-surface);
+	--sl-color-bg-nav: var(--md-sys-color-surface);
+	--sl-color-bg-sidebar: var(--md-sys-color-surface);
+	--sl-color-bg-inline-code: var(--md-sys-color-surface-container-highest);
+	--sl-color-bg-accent: var(--md-sys-color-primary);
+	--sl-color-hairline-light: var(--md-sys-color-outline-variant);
+	--sl-color-hairline: var(--md-sys-color-outline-variant);
+	--sl-color-hairline-shade: var(--md-sys-color-outline-variant);
+	--sl-color-backdrop-overlay: color-mix(in srgb, var(--md-sys-color-scrim) 40%, transparent);
+	/* Asides: note → tertiary, tip → primary, caution → secondary, danger → error. */
+	--sl-color-blue-low: var(--md-sys-color-tertiary-container);
+	--sl-color-blue: var(--md-sys-color-tertiary);
+	--sl-color-blue-high: var(--md-sys-color-on-tertiary-container);
+	--sl-color-purple-low: var(--md-sys-color-primary-container);
+	--sl-color-purple: var(--md-sys-color-primary);
+	--sl-color-purple-high: var(--md-sys-color-on-primary-container);
+	--sl-color-orange-low: var(--md-sys-color-secondary-container);
+	--sl-color-orange: var(--md-sys-color-secondary);
+	--sl-color-orange-high: var(--md-sys-color-on-secondary-container);
+	--sl-color-red-low: var(--md-sys-color-error-container);
+	--sl-color-red: var(--md-sys-color-error);
+	--sl-color-red-high: var(--md-sys-color-on-error-container);
+	--sl-nav-height: 5rem;
+	--sl-sidebar-width: 18.75rem;
+}
+/* Docs pages: article column as in the mockup (820px). Splash pages keep Starlight's wider value. */
+:root[data-has-sidebar] {
+	--sl-content-width: 52rem;
+}
+:root:not([data-has-sidebar]) {
+	--sl-content-width: 80rem;
+}
+
+body {
+	background: var(--md-sys-color-surface);
+	font-variation-settings: 'opsz' 16;
+}
+code,
+kbd,
+pre {
+	font-family: var(--sl-font-mono);
+}
+:is(md-gb-button, md-gb-icon-button, md-gb-fab, md-gb-card, md-outlined-text-field, md-navigation-bar, md-chip-set, md-gb-menu):not(:defined) {
+	/* Material elements render their light-DOM text until upgraded; avoid a flash of unstyled controls. */
+	visibility: hidden;
+}
+
+/* Visibility helpers matching Starlight's 50rem breakpoint. */
+@media (max-width: 49.99rem) {
+	.m3-desktop-only {
+		display: none !important;
+	}
+}
+@media (min-width: 50rem) {
+	.m3-mobile-only {
+		display: none !important;
+	}
+}
+
+/* ---------- Header ---------- */
+.page > .header {
+	border-bottom: 0;
+	background: var(--md-sys-color-surface);
+	padding-inline: 1.5rem;
+}
+.m3-header {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	height: 100%;
+}
+.m3-header-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex: 1;
+}
+@media (min-width: 50rem) {
+	/* Extra room for the topic tabs row (0.5rem gap + 2.5rem + 0.75rem padding); same selectors as the base value to win specificity. */
+	:root,
+	:root[data-theme='light'] {
+		--sl-nav-height: 8.75rem;
+	}
+}
+
+/* ---------- Topic tabs (header on desktop, drawer on mobile) ---------- */
+.m3-topics {
+	display: flex;
+	gap: 0.5rem;
+	padding-block-end: 0.75rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.m3-topic {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+	height: 2.5rem;
+	padding-inline: 1rem;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-lg);
+	color: var(--md-sys-color-on-surface-variant);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.m3-topic.checked {
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+}
+.m3-topic-badge {
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-sm);
+	background: var(--md-sys-color-surface-container-highest);
+	color: var(--md-sys-color-on-surface-variant);
+}
+@media (max-width: 49.99rem) {
+	.m3-topics {
+		flex-wrap: wrap;
+		padding: 0 0 0.75rem;
+	}
+}
+.m3-site-title {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	text-decoration: none;
+	color: var(--md-sys-color-on-surface);
+	font-size: 1.375rem;
+	font-weight: 700;
+	font-stretch: 112%;
+	white-space: nowrap;
+}
+.m3-brand {
+	font-family: Anta, sans-serif;
+	font-size: 1.5em;
+	font-weight: 400;
+	color: var(--md-sys-color-secondary, #1a237e);
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+}
+.m3-site-title-sub {
+	font-size: 0.6em;
+	color: var(--md-sys-color-on-surface-variant);
+}
+m3-search {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+}
+m3-search > site-search > button[data-open-modal] {
+	display: none;
+}
+.m3-search-field {
+	width: min(100%, 40rem);
+	--md-outlined-text-field-container-shape: var(--md-sys-shape-corner-xl);
+	--md-outlined-text-field-top-space: 0.875rem;
+	--md-outlined-text-field-bottom-space: 0.875rem;
+	cursor: pointer;
+}
+.m3-search-field kbd {
+	font: var(--md-sys-typescale-label-md);
+	padding: 0.25rem 0.5rem;
+	border-radius: var(--md-sys-shape-corner-sm);
+	background: var(--md-sys-color-surface-container-high);
+}
+.m3-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+m3-theme-toggle:not([data-pref='auto']) .m3-theme-icon-auto,
+m3-theme-toggle:not([data-pref='light']) .m3-theme-icon-light,
+m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
+	display: none;
+}
+@media (max-width: 49.99rem) {
+	.page > .header {
+		padding-inline: 4rem 0.5rem;
+	}
+	.m3-site-title {
+		font-size: 1.25rem;
+	}
+	.m3-logo {
+		width: 32px;
+		height: auto;
+	}
+	m3-search {
+		justify-content: flex-end;
+	}
+	.m3-menu-toggle {
+		position: fixed;
+		top: calc((var(--sl-nav-height) - 48px) / 2);
+		inset-inline-start: 0.5rem;
+		z-index: var(--sl-z-index-navbar);
+	}
+}
+
+/* ---------- Sidebar (gb list, class API) ---------- */
+@media (min-width: 50rem) {
+	:root[data-has-sidebar]:has(.m3-nav-single) {
+		--sl-content-inline-start: 0rem;
+	}
+	.sidebar-pane:has(.m3-nav-single) {
+		display: none;
+	}
+}
+.sidebar-pane {
+	border-inline-end: 0;
+}
+.sidebar-content {
+	padding: 0.5rem 0.75rem 1.5rem 1.5rem;
+}
+.m3-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.75rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	background: var(--md-sys-color-surface-container);
+}
+.m3-nav-item {
+	/* Starlight's `.right-sidebar-panel :where(a) { display: block }` outranks gb's layer and kills centering. */
+	display: flex;
+	/* Denser than gb's 56px default list item. */
+	--container-height: 40px;
+	--top-space: 6px;
+	--bottom-space: 6px;
+	--label-text: var(--md-sys-typescale-body-md);
+	text-decoration: none;
+}
+.m3-nav .list-item-static {
+	--container-height: 36px;
+}
+/* Nesting indents the whole segment (tree-like) instead of only shifting the label inside a full-width one. */
+.m3-nav-nested {
+	margin-inline-start: 1rem;
+}
+.m3-nav-nested:not(.checked) {
+	--label-text-color: var(--md-sys-color-on-surface-variant);
+}
+.m3-nav-subgroup {
+	font-weight: 500;
+	color: var(--md-sys-color-on-surface-variant);
+}
+.m3-nav-overline {
+	font: var(--md-sys-typescale-label-md);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--md-sys-color-on-surface-variant);
+	padding: 0.5rem 1rem 0;
+	margin: 0;
+}
+
+/* ---------- Page hero ---------- */
+.content-panel:has(.m3-page-hero) {
+	border-top: 0;
+}
+.m3-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	font: var(--md-sys-typescale-body-md);
+	color: var(--md-sys-color-on-surface-variant);
+}
+.m3-breadcrumb a {
+	color: inherit;
+	text-decoration: none;
+}
+.m3-breadcrumb [aria-current] {
+	color: var(--md-sys-color-on-surface);
+	font-weight: 500;
+}
+.m3-page-hero {
+	position: relative;
+	overflow: hidden;
+	margin-top: 1rem;
+	padding: 2.5rem 2.5rem 2rem;
+	border-radius: 40px 40px 40px 12px;
+	background: var(--m3-hero-bg);
+	color: var(--m3-hero-fg);
+}
+.m3-tone-primary {
+	--m3-hero-bg: var(--md-sys-color-primary-container);
+	--m3-hero-fg: var(--md-sys-color-on-primary-container);
+	--m3-hero-accent: var(--md-sys-color-primary);
+	--m3-hero-on-accent: var(--md-sys-color-on-primary);
+}
+.m3-tone-tertiary {
+	--m3-hero-bg: var(--md-sys-color-tertiary-container);
+	--m3-hero-fg: var(--md-sys-color-on-tertiary-container);
+	--m3-hero-accent: var(--md-sys-color-tertiary);
+	--m3-hero-on-accent: var(--md-sys-color-on-tertiary);
+}
+.m3-tone-neutral {
+	--m3-hero-bg: var(--md-sys-color-surface-container-high);
+	--m3-hero-fg: var(--md-sys-color-on-surface);
+	--m3-hero-accent: var(--md-sys-color-on-surface-variant);
+	--m3-hero-on-accent: var(--md-sys-color-surface);
+}
+.m3-hero-deco {
+	position: absolute;
+	inset-inline-end: -40px;
+	top: -50px;
+	opacity: 0.35;
+}
+.m3-hero-deco g {
+	fill: var(--m3-hero-accent);
+}
+.m3-page-hero-copy {
+	position: relative;
+	flex: 1;
+}
+.m3-page-hero:has(.m3-hero-logo) {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+}
+/* Logo tile: logos are drawn for light backgrounds (some have black text), so the tile stays light in both themes. */
+.m3-hero-logo {
+	order: 1;
+	flex: none;
+	width: 13rem;
+	padding: 1rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	color-scheme: light;
+	background: var(--md-sys-color-surface-container-lowest);
+}
+.m3-page-hero h1 {
+	margin: 1rem 0 0.75rem;
+	font-size: clamp(2.25rem, 5vw, 3.5625rem);
+	line-height: 1.05;
+	font-weight: 800;
+	font-stretch: 118%;
+	letter-spacing: -0.02em;
+	color: inherit;
+}
+.m3-page-hero p {
+	margin: 0;
+	max-width: 38rem;
+	font-size: 1.125rem;
+	line-height: 1.55;
+}
+.m3-hero-shields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	width: fit-content;
+	margin-top: 1.25rem;
+}
+.m3-label-badge {
+	display: inline-block;
+	padding: 0.375rem 0.875rem;
+	border-radius: var(--md-sys-shape-corner-lg);
+	font: var(--md-sys-typescale-label-lg);
+	background: var(--m3-hero-accent, var(--md-sys-color-primary));
+	color: var(--m3-hero-on-accent, var(--md-sys-color-on-primary));
+}
+@media (max-width: 49.99rem) {
+	.m3-page-hero {
+		padding: 1.5rem;
+		border-radius: 32px 32px 32px 10px;
+	}
+	.m3-page-hero:has(.m3-hero-logo) {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+	.m3-hero-logo {
+		order: 0;
+		width: 9rem;
+		padding: 0.75rem;
+	}
+	.m3-hero-deco {
+		width: 140px;
+		height: 140px;
+		inset-inline-end: -36px;
+		top: -36px;
+	}
+}
+
+/* ---------- Docs pane: page on surface-container-low, article as a raised surface pane ---------- */
+:root[data-has-sidebar] body,
+:root[data-has-sidebar] .page > .header {
+	background: var(--md-sys-color-surface-container-low);
+}
+:root[data-has-sidebar] main {
+	margin: 0 1rem 1.5rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	background: var(--md-sys-color-surface);
+}
+:root[data-has-sidebar] .content-panel {
+	border-top: 0;
+}
+@media (max-width: 49.99rem) {
+	:root[data-has-sidebar] main {
+		margin-inline: 0.5rem;
+	}
+}
+
+/* ---------- Markdown content ---------- */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+	margin-top: 3.5rem;
+}
+/* Section marker: a small primary M3 shape leading each h2. */
+.sl-markdown-content h2::before {
+	content: '';
+	display: inline-block;
+	width: 0.5em;
+	height: 0.5em;
+	margin-inline-end: 0.4em;
+	vertical-align: 0.1em;
+	border-radius: 0.25em 0.25em 0.25em 0.06em;
+	background: var(--md-sys-color-primary);
+}
+.sl-markdown-content h2 {
+	font-size: 2rem;
+	font-weight: 700;
+	font-stretch: 112%;
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content :not(pre) > code {
+	padding: 0.125rem 0.4375rem;
+	border-radius: var(--md-sys-shape-corner-sm);
+}
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-xl);
+	overflow: hidden;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.sl-markdown-content :is(th, td) {
+	padding: 0.875rem 1.25rem;
+	border: 0;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.sl-markdown-content thead th {
+	border-top: 0;
+	background: var(--md-sys-color-surface-container);
+	font-weight: 600;
+}
+.sl-markdown-content img {
+	border-radius: var(--md-sys-shape-corner-xl);
+}
+/* Inline badges (shields, packagist) stay as drawn. */
+.sl-markdown-content a > img {
+	border-radius: 0;
+}
+/* Plain <pre> (e.g. changelog bodies, not processed by Expressive Code) gets the code-block shape. */
+.sl-markdown-content pre:not(.expressive-code pre) {
+	padding: 1rem 1.25rem;
+	border-radius: 24px;
+	overflow-x: auto;
+}
+/* Copy button (src/ec-copy-button.mjs): code surfaces are always dark, so resolve tokens in dark. */
+.expressive-code .copy md-gb-icon-button {
+	color-scheme: dark;
+}
+.expressive-code .copy md-gb-icon-button:not(.copied) .m3-copy-done,
+.expressive-code .copy md-gb-icon-button.copied .m3-copy-idle {
+	display: none;
+}
+/* Announcement only: the check icon is the visual feedback. */
+.expressive-code .copy [aria-live] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.starlight-aside {
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-xl);
+	padding: 1.25rem 1.5rem;
+}
+
+/* Ordered lists render as numbered step tiles, each number in a different M3 shape. */
+.sl-markdown-content ol:not(:where(.not-content *, li *)) {
+	counter-reset: m3-step;
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+.sl-markdown-content ol:not(:where(.not-content *, li *)) > li {
+	counter-increment: m3-step;
+	position: relative;
+	margin: 0;
+	padding: 1rem 1.25rem 1rem 4.25rem;
+	min-height: 2.25rem;
+	border-radius: 20px;
+	background: var(--md-sys-color-surface-container-low);
+	line-height: 1.55;
+}
+.sl-markdown-content ol:not(:where(.not-content *, li *)) > li::before {
+	content: counter(m3-step);
+	position: absolute;
+	inset-inline-start: 1.25rem;
+	top: 1rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	display: grid;
+	place-items: center;
+	border-radius: 12px;
+	background: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+	font-weight: 700;
+}
+.sl-markdown-content ol > li:nth-child(5n + 2)::before {
+	border-radius: 50%;
+}
+.sl-markdown-content ol > li:nth-child(5n + 3)::before {
+	border-radius: 8px 18px;
+}
+.sl-markdown-content ol > li:nth-child(5n + 4)::before {
+	border-radius: 18px 8px;
+}
+.sl-markdown-content ol > li:nth-child(5n)::before {
+	border-radius: 50% 50% 8px 8px;
+}
+
+/* ---------- Changelog ---------- */
+.m3-changelog {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+.m3-release {
+	border-radius: var(--md-sys-shape-corner-xl);
+	background: var(--md-sys-color-surface-container-low);
+}
+.m3-release > summary {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	list-style: none;
+	cursor: pointer;
+	border-radius: inherit;
+}
+.m3-release > summary::-webkit-details-marker {
+	display: none;
+}
+.m3-release > summary:focus-visible {
+	outline: 3px solid var(--md-sys-color-secondary);
+}
+.m3-release-version {
+	font: var(--md-sys-typescale-title-md);
+	font-weight: 700;
+}
+.m3-release-date {
+	margin-inline-start: auto;
+	font: var(--md-sys-typescale-body-md);
+	color: var(--md-sys-color-on-surface-variant);
+}
+.m3-release-caret {
+	margin-inline-start: auto;
+}
+.m3-release-date + .m3-release-caret {
+	margin-inline-start: 0;
+}
+.m3-release-body {
+	padding: 0 1.25rem 1.25rem;
+}
+.m3-changelog-more {
+	align-self: flex-start;
+}
+
+/* ---------- Table of contents ---------- */
+.right-sidebar {
+	border-inline-start: 0;
+}
+.m3-mobile-toc {
+	position: fixed;
+	inset-inline-end: 1rem;
+	bottom: 1rem;
+	z-index: var(--sl-z-index-toc);
+}
+@media (max-width: 49.99rem) {
+	.m3-mobile-toc {
+		/* Clear the navigation bar. */
+		bottom: calc(80px + 1rem);
+	}
+}
+.m3-mobile-toc md-gb-fab span {
+	margin-inline-start: 0.5rem;
+	font: var(--md-sys-typescale-label-lg);
+	font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.m3-footer {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	margin-top: 3.5rem;
+}
+.m3-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+.m3-pagination md-gb-button {
+	flex: 1 1 15rem;
+}
+.m3-pagination md-gb-button::part(btn) {
+	width: 100%;
+	height: auto;
+	flex-direction: column;
+	align-items: flex-start;
+	padding-block: 1.25rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+}
+.m3-pagination-next::part(btn) {
+	align-items: flex-end;
+}
+.m3-pagination-hint,
+.m3-pagination-title {
+	display: block;
+}
+.m3-pagination-hint {
+	font: var(--md-sys-typescale-label-md);
+	opacity: 0.8;
+}
+.m3-pagination-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+.m3-pagination-next {
+	text-align: end;
+}
+.m3-footer-meta,
+.m3-site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	font: var(--md-sys-typescale-body-md);
+	color: var(--md-sys-color-on-surface-variant);
+}
+.m3-site-footer {
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.m3-site-footer div {
+	display: flex;
+	gap: 1rem;
+}
+.m3-site-footer a {
+	color: inherit;
+}
+m3-bottom-nav md-navigation-bar {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: var(--sl-z-index-navbar);
+}
+@media (max-width: 49.99rem) {
+	body {
+		padding-bottom: 80px;
+	}
+}
+
+/* ---------- Home ---------- */
+.m3-home-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	align-items: center;
+	gap: 2rem;
+	padding: 3rem;
+	border-radius: 48px 48px 48px 16px;
+	background: var(--md-sys-color-surface-container);
+}
+.m3-home-hero h1 {
+	margin: 1rem 0;
+	font-size: clamp(2.5rem, 6vw, 4.5rem);
+	line-height: 1.02;
+	font-weight: 800;
+	font-stretch: 120%;
+	letter-spacing: -0.03em;
+	color: var(--md-sys-color-on-surface);
+}
+.m3-home-hero h1 span {
+	color: var(--md-sys-color-primary);
+}
+.m3-home-hero p {
+	font-size: 1.25rem;
+	color: var(--md-sys-color-on-surface-variant);
+}
+.m3-home-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+.m3-shapes {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	aspect-ratio: 1;
+}
+.m3-shapes > :nth-child(1) {
+	background: var(--md-sys-color-primary);
+	border-radius: 50%;
+}
+.m3-shapes > :nth-child(2) {
+	background: var(--md-sys-color-tertiary-container);
+	border-radius: 32px 32px 32px 4px;
+}
+.m3-shapes > :nth-child(3) {
+	display: grid;
+	place-items: center;
+	background: var(--md-sys-color-secondary-container);
+	border-radius: var(--md-sys-shape-corner-xl);
+}
+.m3-shapes > :nth-child(3) svg {
+	width: 60%;
+	fill: var(--md-sys-color-on-secondary-container);
+}
+.m3-shapes > :nth-child(4) {
+	background: var(--md-sys-color-primary-container);
+	border-radius: 50% 50% 12px 12px;
+}
+.m3-projects-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin: 3rem 0 1.5rem;
+}
+.m3-projects-head h2 {
+	margin: 0;
+	font-size: 2.25rem;
+	font-weight: 700;
+	font-stretch: 112%;
+}
+.m3-projects {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 1rem;
+}
+.m3-project {
+	display: flex;
+	min-height: 250px;
+	color: var(--m3-hero-fg);
+}
+.m3-project::part(card) {
+	gap: 0.75rem;
+	padding: 1.75rem;
+	border-radius: 40px 40px 40px 12px;
+	background: var(--m3-hero-bg);
+}
+.m3-project[hidden] {
+	display: none;
+}
+.m3-project-kind {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+.m3-project-kind svg {
+	width: 28px;
+	height: 28px;
+	color: var(--m3-hero-accent);
+}
+.m3-kind-chip {
+	padding: 0.3125rem 0.75rem;
+	border-radius: var(--md-sys-shape-corner-md);
+	border: 1px solid color-mix(in srgb, var(--m3-hero-fg) 35%, transparent);
+	font: var(--md-sys-typescale-label-lg);
+}
+.m3-project h3 {
+	margin: 0.5rem 0 0;
+	font-size: 1.75rem;
+	line-height: 1.1;
+	font-weight: 800;
+	font-stretch: 115%;
+	letter-spacing: -0.02em;
+}
+.m3-project h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+.m3-project p {
+	margin: 0;
+	opacity: 0.85;
+	line-height: 1.5;
+}
+.m3-project-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: auto;
+}
+.m3-project-links md-gb-button::part(btn) {
+	--container-color: color-mix(in srgb, var(--md-sys-color-surface) 55%, transparent);
+	--label-text-color: var(--m3-hero-fg);
+}
+@media (max-width: 49.99rem) {
+	.m3-home-hero {
+		grid-template-columns: 1fr;
+		padding: 1.5rem;
+	}
+	.m3-shapes {
+		display: none;
+	}
+}
+
+/* ---------- Home: non-project pages ---------- */
+.m3-more-pages-title {
+	margin: 3rem 0 1rem;
+	font-size: 1.75rem;
+	font-weight: 700;
+	font-stretch: 112%;
+}
+.m3-more-pages {
+	padding: 0.5rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	background: var(--md-sys-color-surface-container);
+}
+.m3-more-pages .list-item {
+	text-decoration: none;
+}
+
+/* ---------- Material Web element tweaks ---------- */
+md-gb-button::part(btn),
+md-gb-icon-button::part(icon-btn) {
+	/* Link-type buttons render an inner <a>; drop the UA underline. */
+	text-decoration: none;
+}
+:is(md-gb-button, md-gb-icon-button, md-gb-fab) > svg {
+	/* Starlight icons default to 16px; follow the component's icon-size token instead. */
+	flex: none;
+	width: var(--icon-size, 24px);
+	height: var(--icon-size, 24px);
+}
+
+/* Connected button group (M3 Expressive): inner corners small, outer and selected fully round. */
+.m3-button-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+.m3-button-group md-gb-button::part(btn) {
+	border-radius: var(--md-sys-shape-corner-sm);
+}
+.m3-button-group md-gb-button:first-child::part(btn) {
+	border-start-start-radius: 20px;
+	border-end-start-radius: 20px;
+}
+.m3-button-group md-gb-button:last-child::part(btn) {
+	border-start-end-radius: 20px;
+	border-end-end-radius: 20px;
+}
+.m3-button-group md-gb-button[selected]::part(btn) {
+	border-radius: 20px;
+}
+.m3-tab-panel {
+	padding-top: 1rem;
+}
+
+/* ---------- Menus (md-gb-menu, CSS-anchored popovers) ---------- */
+/* The gb shadow styles apply these only while :popover-open; keeping them always lets the exit transition run in place. */
+md-gb-menu {
+	position-area: end span-end;
+	position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+	border: none;
+	overflow: visible;
+	background: none;
+	padding: 0;
+}
+/* Openers at the bottom of the viewport (FAB, navigation bar) open upwards. */
+.m3-menu-above,
+m3-bottom-nav md-gb-menu {
+	position-area: block-start span-inline-start;
+}
+md-gb-menu-item[aria-current] {
+	font-weight: 700;
+}
+
+.m3-billing-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1rem;
+}

@@ -1,0 +1,72 @@
+---
+// PayPal subscription button. Also handles the Stripe Payment Link return (?payment_success=...)
+// since every page selling something includes at least one of these.
+interface Props {
+  planId: string;
+  product: string;
+}
+const { planId, product } = Astro.props;
+---
+
+<div class="paypal-button" data-plan-id={planId} data-product={product}></div>
+
+<script>
+  import '@material/web/dialog/dialog.js';
+  import type { MdDialog } from '@material/web/dialog/dialog.js';
+  import { loadScript } from '@paypal/paypal-js';
+
+  // Public client ID (not a secret)
+  const CLIENT_ID = 'AcAuyiGwc51zR5KhP99xpkwEu3DuCjQYNhOCKV7_yJTTqcJPOc1HzAL_QO69K_oGSt4C02xtbZLRNqxK';
+  const INSTRUCTIONS =
+    'Send an email to webmaster@maicol07.it including the transaction ID and your email address and wait for a maximum of 24 hrs to get instructions.';
+
+  function showResult(title: string, message: string): void {
+    const dialog = document.createElement('md-dialog') as MdDialog;
+    const heading = document.createElement('div');
+    heading.slot = 'headline';
+    heading.textContent = title;
+    const text = document.createElement('p');
+    text.slot = 'content';
+    text.textContent = message;
+    const actions = document.createElement('div');
+    actions.slot = 'actions';
+    const ok = document.createElement('md-gb-button');
+    ok.textContent = 'OK';
+    ok.addEventListener('click', () => dialog.close());
+    actions.append(ok);
+    dialog.append(heading, text, actions);
+    dialog.addEventListener('closed', () => dialog.remove());
+    document.body.append(dialog);
+    void dialog.show();
+  }
+
+  const failure = (): void =>
+    showResult('Payment error!', 'There was an error on your payment, please try again or contact the developer.');
+
+  // Stripe Payment Links redirect back with ?payment_success=true|false&period=...
+  const params = new URLSearchParams(location.search);
+  const period = params.get('period');
+  if (params.get('payment_success') === 'true') {
+    showResult('Success!', `You have successfully subscribed${period ? ` for 1 ${period}` : ''}. ${INSTRUCTIONS}`);
+  } else if (params.get('payment_success') === 'false') {
+    failure();
+  }
+
+  const paypal = await loadScript({ clientId: CLIENT_ID, currency: 'EUR', vault: true, intent: 'subscription' });
+  if (!paypal?.Buttons) throw new Error('PayPal SDK unavailable');
+  for (const el of document.querySelectorAll<HTMLElement>('.paypal-button')) {
+    const { planId, product } = el.dataset as { planId: string; product: string };
+    await paypal
+      .Buttons({
+        style: { layout: 'horizontal', shape: 'pill', label: 'subscribe', height: 40, tagline: false },
+        createSubscription: (_data, actions) => actions.subscription.create({ plan_id: planId }),
+        onApprove: (data) =>
+          showResult(
+            'Success!',
+            `You have successfully subscribed to ${product}. Transaction ID: ${data.subscriptionID}. ${INSTRUCTIONS}`,
+          ),
+        onError: failure,
+      })
+      .render(el);
+  }
+</script>

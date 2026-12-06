@@ -1,0 +1,39 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const label = Astro.locals.t('search.label');
+---
+
+<m3-search>
+	<md-outlined-text-field class="m3-search-field m3-desktop-only" type="search" placeholder={label} aria-label={label} suffix-text={`${Astro.locals.t('search.ctrlKey')} K`}>
+		<Icon name="magnifier" slot="leading-icon" />
+	</md-outlined-text-field>
+	<md-gb-icon-button class="m3-mobile-only" color="tonal" size="sm" aria-label={label}>
+		<Icon name="magnifier" />
+	</md-gb-icon-button>
+	<!-- Starlight's search keeps the Pagefind dialog and Ctrl+K; only its trigger is replaced. -->
+	<Default />
+</m3-search>
+
+<script>
+	class M3Search extends HTMLElement {
+		connectedCallback(): void {
+			const open = (): void => this.querySelector<HTMLButtonElement>('button[data-open-modal]')?.click();
+			this.querySelector('md-gb-icon-button')?.addEventListener('click', open);
+			// The header field is a real input: whatever is typed moves into Pagefind's dialog input.
+			const field = this.querySelector<HTMLElement & { value: string }>('md-outlined-text-field');
+			field?.addEventListener('input', () => {
+				const query = field.value;
+				field.value = '';
+				open();
+				const input = this.querySelector<HTMLInputElement>('#starlight__search input');
+				if (!input) return;
+				input.value = query;
+				input.dispatchEvent(new Event('input', { bubbles: true }));
+				input.focus();
+			});
+		}
+	}
+	customElements.define('m3-search', M3Search);
+</script>

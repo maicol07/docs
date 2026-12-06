@@ -1,9 +1,3 @@
 files:
-  - source: '*.md'
-    ignore:
-      - it/**/*
-    translation: '%original_path%/%original_file_name%'
-  - source: '*.html'
-    ignore:
-      - it/**/*
-    translation: '%original_path%/%original_file_name%'
+  - source: /src/content/docs/en/**/*.md*
+    translation: /src/content/docs/%two_letters_code%/**/%original_file_name%

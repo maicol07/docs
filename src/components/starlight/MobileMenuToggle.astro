@@ -1,0 +1,21 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<!-- Opens Starlight's sidebar popover (#starlight__sidebar), which owns focus trapping. -->
+<m3-menu-toggle class="m3-menu-toggle m3-mobile-only print:hidden">
+	<md-gb-icon-button size="sm" aria-label={Astro.locals.t('menuButton.accessibleLabel')} aria-controls="starlight__sidebar">
+		<Icon name="bars" />
+	</md-gb-icon-button>
+</m3-menu-toggle>
+
+<script>
+	class M3MenuToggle extends HTMLElement {
+		connectedCallback(): void {
+			this.querySelector('md-gb-icon-button')?.addEventListener('click', () => {
+				document.getElementById('starlight__sidebar')?.togglePopover();
+			});
+		}
+	}
+	customElements.define('m3-menu-toggle', M3MenuToggle);
+</script>

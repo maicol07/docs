@@ -1,0 +1,80 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { docPath } from '../../locales.mjs';
+import LocaleMenu from '../LocaleMenu.astro';
+import Pagination from './Pagination.astro';
+
+const { editUrl, lastUpdated, entry, lang, locale = 'en' } = Astro.locals.starlightRoute;
+const isHome = entry.data.template === 'splash';
+---
+
+<footer class="m3-footer">
+	{
+		!isHome && (
+			<>
+				<Pagination />
+				<div class="m3-footer-meta">
+					{lastUpdated && (
+						<span>
+							{Astro.locals.t('page.lastUpdated')}{' '}
+							<time datetime={lastUpdated.toISOString()}>{lastUpdated.toLocaleDateString(lang, { dateStyle: 'medium' })}</time>
+						</span>
+					)}
+					{editUrl && (
+						<md-gb-button href={editUrl.href} color="text" size="sm">
+							<Icon name="pencil" />
+							{Astro.locals.t('page.editLink')}
+						</md-gb-button>
+					)}
+				</div>
+			</>
+		)
+	}
+	<div class="m3-site-footer">
+		<span>© maicol07 · Built with Material Web</span>
+		<div>
+			<a href="https://maicol07.it">maicol07.it</a>
+			<a href="https://github.com/maicol07">GitHub</a>
+			<a href={docPath(locale, 'legal/terms')}>Terms</a>
+			<a href={docPath(locale, 'legal/privacy-cookie')}>Privacy</a>
+			<a href={docPath(locale, 'legal/billing')}>Billing</a>
+		</div>
+	</div>
+</footer>
+
+<m3-bottom-nav class="m3-mobile-only print:hidden">
+	<md-navigation-bar active-index={isHome ? 1 : 0}>
+		<md-navigation-tab label="Docs" data-action="docs">
+			<Icon name="document" slot="active-icon" />
+			<Icon name="document" slot="inactive-icon" />
+		</md-navigation-tab>
+		<md-navigation-tab label="Projects" data-action="projects" data-href={`/${locale}/#projects`}>
+			<Icon name="puzzle" slot="active-icon" />
+			<Icon name="puzzle" slot="inactive-icon" />
+		</md-navigation-tab>
+		<md-navigation-tab label="Language" data-action="language">
+			<Icon name="translate" slot="active-icon" />
+			<Icon name="translate" slot="inactive-icon" />
+		</md-navigation-tab>
+	</md-navigation-bar>
+	<LocaleMenu id="m3-bottom-lang-menu" />
+</m3-bottom-nav>
+
+<script>
+	import { bindMenu } from '../../scripts/material';
+
+	class M3BottomNav extends HTMLElement {
+		connectedCallback(): void {
+			const languageTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="language"]')!;
+			bindMenu(this.querySelector<HTMLElement>('md-gb-menu')!, languageTab);
+			for (const tab of this.querySelectorAll<HTMLElement>('md-navigation-tab')) {
+				tab.addEventListener('click', () => {
+					const { action, href } = tab.dataset;
+					if (action === 'docs') document.getElementById('starlight__sidebar')?.togglePopover();
+					else if (action === 'projects' && href) location.assign(href);
+				});
+			}
+		}
+	}
+	customElements.define('m3-bottom-nav', M3BottomNav);
+</script>

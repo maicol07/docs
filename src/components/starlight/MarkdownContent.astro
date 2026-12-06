@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import Changelog from '../Changelog.astro';
+
+const { changelog } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default>
+	<slot />
+	{changelog && <Changelog project={changelog} />}
+</Default>

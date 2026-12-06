@@ -1,0 +1,22 @@
+---
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+<div class="m3-pagination print:hidden">
+	{
+		prev && (
+			<md-gb-button href={prev.href} color="tonal" size="md" class="m3-pagination-prev" rel="prev">
+				<span class="m3-pagination-hint">← {Astro.locals.t('page.previousLink')}</span>
+				<span class="m3-pagination-title">{prev.label}</span>
+			</md-gb-button>
+		)
+	}
+	{
+		next && (
+			<md-gb-button href={next.href} color="filled" size="md" class="m3-pagination-next" rel="next">
+				<span class="m3-pagination-hint">{Astro.locals.t('page.nextLink')} →</span>
+				<span class="m3-pagination-title">{next.label}</span>
+			</md-gb-button>
+		)
+	}
+</div>

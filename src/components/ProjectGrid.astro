@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import { docPath } from '../locales.mjs';
+
+type Filter = 'flarum' | 'minecraft';
+interface Project {
+	/** Docs slug whose title/description/badge feed the card. */
+	slug: string;
+	filter: Filter;
+	icon: StarlightIcon;
+	links: [label: string, slug: string][];
+}
+
+const PROJECTS: Project[] = [
+	{
+		slug: 'flarum-sso/ext',
+		filter: 'flarum',
+		icon: 'puzzle',
+		links: [
+			['Extension', 'flarum-sso/ext'],
+			['PHP plugin', 'flarum-sso/plugins/php'],
+			['WordPress plugin', 'flarum-sso/plugins/wordpress'],
+			['Premium addon', 'flarum-sso/plugins/php/addons-install'],
+			['Upgrade notes', 'flarum-sso/plugins/php/upgrade'],
+		],
+	},
+	{ slug: 'flarum-oidc-client', filter: 'flarum', icon: 'padlock', links: [['Read the docs', 'flarum-oidc-client']] },
+	{ slug: 'flarum-api-client', filter: 'flarum', icon: 'seti:php', links: [['Read the docs', 'flarum-api-client']] },
+	{ slug: 'modpack-sphaxifier', filter: 'minecraft', icon: 'random', links: [['Read the docs', 'modpack-sphaxifier']] },
+];
+const FILTERS: [Filter | 'all', string][] = [['all', 'All'], ['flarum', 'Flarum'], ['minecraft', 'Minecraft']];
+
+const { locale = 'en' } = Astro.locals.starlightRoute;
+
+/** Docs pages for this locale, falling back to English for untranslated slugs. */
+const pages = new Map<string, Awaited<ReturnType<typeof getCollection<'docs'>>>[number]>();
+for (const entry of await getCollection('docs')) {
+	const [entryLocale, ...rest] = entry.id.split('/');
+	const slug = rest.join('/');
+	if (entryLocale === locale || (entryLocale === 'en' && !pages.has(slug))) pages.set(slug, entry);
+}
+const page = (slug: string) => {
+	const entry = pages.get(slug);
+	if (!entry) throw new Error(`ProjectGrid: no docs entry for "${slug}"`);
+	return entry;
+};
+
+const cards = PROJECTS.map((project) => ({ ...project, data: page(project.slug).data }));
+
+// Every page not reachable from a project card is listed below, so new pages show up automatically.
+const covered = new Set(PROJECTS.flatMap(({ links }) => links.map(([, slug]) => slug)));
+const otherPages = [...pages.entries()]
+	.filter(([slug, entry]) => slug !== '' && slug !== 'index' && !covered.has(slug) && entry.data.template !== 'splash')
+	.sort(([a], [b]) => a.localeCompare(b))
+	.map(([slug, { data }]) => ({ href: docPath(locale, slug), title: data.title, description: data.description, badge: data.badge }));
+---
+
+<m3-project-grid class="not-content">
+	<div class="m3-projects-head" data-rise>
+		<h2 id="projects">Projects</h2>
+		<div class="m3-button-group" role="group" aria-label="Filter">
+			{
+				FILTERS.map(([value, label]) => (
+					<md-gb-button type="toggle" color="filled" size="sm" data-filter={value} selected={value === 'all' || undefined}>
+						{label}
+					</md-gb-button>
+				))
+			}
+		</div>
+	</div>
+	<div class="m3-projects" data-rise>
+		{
+			cards.map(({ data, filter, icon, links }, index) => (
+				<md-gb-card color="filled" class={`m3-project m3-tone-${data.tone}`} data-filter={filter} data-card style={`view-transition-name: m3-project-${index}`}>
+					<div class="m3-project-kind">
+						<Icon name={icon} />
+						<span class="m3-kind-chip">{data.badge}</span>
+					</div>
+					<h3><a href={docPath(locale, links[0][1])}>{data.title}</a></h3>
+					{data.description && <p>{data.description}</p>}
+					<div class="m3-project-links">
+						{links.map(([label, target]) => (
+							<md-gb-button href={docPath(locale, target)} color="tonal" size="xs">{label}</md-gb-button>
+						))}
+					</div>
+				</md-gb-card>
+			))
+		}
+	</div>
+
+	{
+		otherPages.length > 0 && (
+			<>
+				<h2 id="more-pages" class="m3-more-pages-title" data-rise>More pages</h2>
+				<div class="list list-segmented m3-more-pages" data-rise>
+					{otherPages.map(({ href, title, description, badge }) => (
+						<a href={href} class="list-item ripple focus-ring-inner">
+							<span class="list-item-content">
+								{badge && <span class="list-item-overline">{badge}</span>}
+								{title}
+								{description && <span class="list-item-supporting-text">{description}</span>}
+							</span>
+							<span class="list-item-trailing"><Icon name="right-arrow" /></span>
+						</a>
+					))}
+				</div>
+			</>
+		)
+	}
+</m3-project-grid>
+
+<script>
+	import { singleSelect, withViewTransition } from '../scripts/motion';
+
+	class M3ProjectGrid extends HTMLElement {
+		connectedCallback(): void {
+			const cards = [...this.querySelectorAll<HTMLElement>('.m3-project')];
+			singleSelect(this.querySelector<HTMLElement>('.m3-button-group')!, (button) => {
+				const filter = button.dataset.filter;
+				// Each card has its own view-transition-name, so survivors glide to their new slot.
+				withViewTransition(() => {
+					for (const card of cards) card.hidden = filter !== 'all' && card.dataset.filter !== filter;
+				});
+			});
+		}
+	}
+	customElements.define('m3-project-grid', M3ProjectGrid);
+</script>

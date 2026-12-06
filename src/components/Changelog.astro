@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'changelogs'>['data']['project'];
+}
+/** Releases shown before the "older versions" toggle. */
+const VISIBLE = 3;
+
+const releases = (await getCollection('changelogs', ({ data }) => data.project === Astro.props.project)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const rendered = await Promise.all(releases.map(async (release) => ({ release, Content: (await render(release)).Content })));
+const older = rendered.length - VISIBLE;
+---
+
+<h2 id="changelog">Changelog</h2>
+<m3-changelog class="m3-changelog not-content">
+	{
+		rendered.map(({ release, Content }, index) => (
+			<details class="m3-release" open={index === 0} hidden={index >= VISIBLE}>
+				<summary>
+					<span class="m3-release-version">{release.data.version}</span>
+					{index === 0 && <span class="m3-label-badge">Latest</span>}
+					{release.data.date && <span class="m3-release-date">{release.data.date}</span>}
+					<Icon name="down-caret" class="m3-release-caret" />
+				</summary>
+				<div class="m3-release-body sl-markdown-content">
+					<Content />
+				</div>
+			</details>
+		))
+	}
+	{
+		older > 0 && (
+			<md-gb-button color="tonal" size="sm" class="m3-changelog-more">
+				Show {older} older versions
+			</md-gb-button>
+		)
+	}
+</m3-changelog>
+
+<script>
+	class M3Changelog extends HTMLElement {
+		connectedCallback(): void {
+			const more = this.querySelector('.m3-changelog-more');
+			more?.addEventListener('click', () => {
+				for (const release of this.querySelectorAll<HTMLElement>('.m3-release[hidden]')) release.hidden = false;
+				more.remove();
+			});
+		}
+	}
+	customElements.define('m3-changelog', M3Changelog);
+</script>
