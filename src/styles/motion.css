@@ -1,5 +1,9 @@
 /* Expressive motion from the mockup. Everything is opt-in on no-preference, so reduced motion gets none. */
 @media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
 	@keyframes m3-rise {
 		from {
 			opacity: 0;
