@@ -34,7 +34,11 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Maicol07 Docs',
-			favicon: '/android-chrome-512x512.png',
+			favicon: '/favicon.svg',
+			head: [
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+			],
 			defaultLocale: 'en',
 			locales: LOCALES,
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/maicol07' }],
