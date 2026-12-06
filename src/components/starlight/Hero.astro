@@ -1,0 +1,32 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+---
+
+<section class="m3-home-hero" data-rise>
+	<div class="m3-home-hero-copy">
+		<span class="m3-label-badge">Documentation</span>
+		<h1 id="_top" set:html={title} />
+		{tagline && <p set:html={tagline} />}
+		<div class="m3-home-hero-actions">
+			{
+				actions.map(({ text, link, variant, icon }) => (
+					<md-gb-button href={link} color={variant === 'primary' ? 'filled' : 'outlined'} size="md">
+						{text}
+						{icon && 'name' in icon && <Icon name={icon.name} />}
+					</md-gb-button>
+				))
+			}
+		</div>
+	</div>
+	<div class="m3-shapes" aria-hidden="true" data-shapes>
+		<div></div>
+		<div></div>
+		<div>
+			<svg viewBox="0 0 48 48"><g><circle cx="16" cy="16" r="12"></circle><circle cx="32" cy="16" r="12"></circle><circle cx="16" cy="32" r="12"></circle><circle cx="32" cy="32" r="12"></circle></g></svg>
+		</div>
+		<div></div>
+	</div>
+</section>

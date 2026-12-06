@@ -1,6 +1,8 @@
 ---
 title: Informativa sulla privacy e sui cookie
 description: Come utilizziamo i tuoi dati
+badge: Note legali
+tone: neutral
 ---
 
 ## Informativa in breve

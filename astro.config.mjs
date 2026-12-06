@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { LOCALES } from './src/locales.mjs';
+import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
 
 /** Old unprefixed English paths (pre-`/en/` builds) → their `/en/` equivalents. */
 const legacyRedirects = Object.fromEntries(
@@ -16,6 +17,13 @@ const legacyRedirects = Object.fromEntries(
 export default defineConfig({
 	site: 'https://docs.maicol07.it',
 	redirects: legacyRedirects,
+	vite: {
+		plugins: [cssModuleScripts()],
+		// Pre-bundling bypasses plugin transforms, leaving gb's CSS module imports broken in dev.
+		optimizeDeps: { exclude: ['@material/web'] },
+		// Its ESM build has extensionless relative imports that Node can't load; always bundle it.
+		resolve: { noExternal: ['@material/material-color-utilities'] },
+	},
 	integrations: [
 		starlight({
 			title: 'Maicol07 Docs',
@@ -23,7 +31,41 @@ export default defineConfig({
 			defaultLocale: 'en',
 			locales: LOCALES,
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/maicol07' }],
-			customCss: ['./src/styles/custom.css'],
+			editLink: { baseUrl: 'https://github.com/maicol07/docs/edit/main/' },
+			lastUpdated: true,
+			// The mockup shows code on a dark surface in both themes.
+			expressiveCode: {
+				themes: ['github-dark-default'],
+				styleOverrides: { borderRadius: '24px', codeFontFamily: "'Roboto Mono', ui-monospace, monospace" },
+			},
+			customCss: [
+				'@fontsource-variable/roboto-flex/full.css',
+				'@fontsource/roboto-mono/400.css',
+				'@material/web/labs/gb/styles/m3.css',
+				'@material/web/labs/gb/components/ripple/ripple.css',
+				'@material/web/labs/gb/components/focus/focus-ring.css',
+				'@material/web/labs/gb/components/list/list.css',
+				'./src/styles/m3-starlight.css',
+				'./src/styles/motion.css',
+				'./src/styles/custom.css',
+			],
+			components: {
+				Head: './src/components/starlight/Head.astro',
+				Header: './src/components/starlight/Header.astro',
+				SiteTitle: './src/components/starlight/SiteTitle.astro',
+				Search: './src/components/starlight/Search.astro',
+				ThemeSelect: './src/components/starlight/ThemeSelect.astro',
+				LanguageSelect: './src/components/starlight/LanguageSelect.astro',
+				SocialIcons: './src/components/starlight/SocialIcons.astro',
+				MobileMenuToggle: './src/components/starlight/MobileMenuToggle.astro',
+				Sidebar: './src/components/starlight/Sidebar.astro',
+				PageTitle: './src/components/starlight/PageTitle.astro',
+				Hero: './src/components/starlight/Hero.astro',
+				TableOfContents: './src/components/starlight/TableOfContents.astro',
+				MobileTableOfContents: './src/components/starlight/MobileTableOfContents.astro',
+				Pagination: './src/components/starlight/Pagination.astro',
+				Footer: './src/components/starlight/Footer.astro',
+			},
 			sidebar: [
 				{
 					label: 'Flarum SSO',

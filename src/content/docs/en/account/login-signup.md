@@ -1,6 +1,8 @@
 ---
 title: Login and Signup
 description: How can I login or sign up to Maicol07 Account?
+badge: Guide
+tone: tertiary
 ---
 
 To use a component of the network that requires authentication you need to have an account at Maicol07 Account.

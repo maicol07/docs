@@ -1,0 +1,31 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+interface Props {
+	entries: StarlightRouteData['sidebar'];
+	nested: boolean;
+}
+const { entries, nested } = Astro.props;
+---
+
+{
+	entries.map((entry) =>
+		entry.type === 'link' ? (
+			<a
+				href={entry.href}
+				class:list={['list-item ripple focus-ring-inner m3-nav-item', { checked: entry.isCurrent, 'm3-nav-nested': nested }]}
+				aria-current={entry.isCurrent ? 'page' : undefined}
+				{...entry.attrs}
+			>
+				<span class="list-item-content">{entry.label}</span>
+			</a>
+		) : (
+			<Fragment>
+				<div class="list-item list-item-static m3-nav-subgroup">
+					<span class="list-item-content">{entry.label}</span>
+				</div>
+				<Astro.self entries={entry.entries} nested />
+			</Fragment>
+		),
+	)
+}

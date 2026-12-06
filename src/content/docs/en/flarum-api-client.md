@@ -1,6 +1,8 @@
 ---
 title: Flarum API Client
 description: A PHP client to interact with Flarum REST API
+badge: PHP library
+tone: primary
 ---
 
 <div class="center">

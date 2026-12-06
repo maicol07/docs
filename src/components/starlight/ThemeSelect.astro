@@ -1,0 +1,62 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<m3-theme-toggle>
+	<md-gb-icon-button size="sm" aria-label={Astro.locals.t('themeSelect.accessibleLabel')}>
+		<Icon name="moon" class="m3-theme-icon-dark" />
+		<Icon name="sun" class="m3-theme-icon-light" />
+	</md-gb-icon-button>
+</m3-theme-toggle>
+
+<script>
+	import { withViewTransition } from '../../scripts/motion';
+
+	// Same storage key as Starlight's ThemeProvider, which applies it before first paint.
+	const STORAGE_KEY = 'starlight-theme';
+	const systemLight = matchMedia('(prefers-color-scheme: light)');
+
+	const storedTheme = (): string | null => {
+		try {
+			return localStorage.getItem(STORAGE_KEY) || null;
+		} catch {
+			return null;
+		}
+	};
+
+	systemLight.addEventListener('change', () => {
+		if (!storedTheme()) document.documentElement.dataset.theme = systemLight.matches ? 'light' : 'dark';
+	});
+
+	class M3ThemeToggle extends HTMLElement {
+		connectedCallback(): void {
+			const button = this.querySelector<HTMLElement>('md-gb-icon-button')!;
+			button.addEventListener('click', () => {
+				const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+				const root = document.documentElement;
+				root.classList.add('m3-theme-transition');
+				const transition = withViewTransition(() => {
+					root.dataset.theme = next;
+				});
+				// Circular reveal growing from the toggle.
+				transition?.ready.then(() => {
+					const { left, top, width, height } = button.getBoundingClientRect();
+					const x = left + width / 2;
+					const y = top + height / 2;
+					const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+					root.animate(
+						{ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+						{ duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
+					);
+				});
+				(transition?.finished ?? Promise.resolve()).finally(() => root.classList.remove('m3-theme-transition'));
+				try {
+					localStorage.setItem(STORAGE_KEY, next);
+				} catch {
+					// Storage blocked: the toggle still works for this page view.
+				}
+			});
+		}
+	}
+	customElements.define('m3-theme-toggle', M3ThemeToggle);
+</script>

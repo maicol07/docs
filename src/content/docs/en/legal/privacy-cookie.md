@@ -1,6 +1,8 @@
 ---
 title: Privacy & Cookie Policy
 description: How we use your data
+badge: Legal
+tone: neutral
 ---
 
 ## Information in brief

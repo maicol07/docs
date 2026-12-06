@@ -1,5 +1,7 @@
 ---
 title: Version specific upgrade notes
+badge: Upgrade guide
+tone: primary
 ---
 
 You should always check the example folder to see how the changes in this release can be implemented. Here are some notes with the major breaking changes:

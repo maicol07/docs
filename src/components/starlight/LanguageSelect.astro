@@ -1,0 +1,25 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import LocaleMenu from '../LocaleMenu.astro';
+
+const { locale = 'en' } = Astro.locals.starlightRoute;
+---
+
+<m3-lang-select>
+	<md-gb-button color="outlined" size="sm" aria-label={Astro.locals.t('languageSelect.accessibleLabel')} aria-haspopup="menu">
+		<Icon name="translate" />
+		{locale.toUpperCase()}
+	</md-gb-button>
+	<LocaleMenu id="m3-lang-menu" />
+</m3-lang-select>
+
+<script>
+	import { bindMenu } from '../../scripts/material';
+
+	class M3LangSelect extends HTMLElement {
+		connectedCallback(): void {
+			bindMenu(this.querySelector<HTMLElement>('md-gb-menu')!, this.querySelector<HTMLElement>('md-gb-button')!);
+		}
+	}
+	customElements.define('m3-lang-select', M3LangSelect);
+</script>

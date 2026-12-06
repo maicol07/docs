@@ -1,5 +1,8 @@
 ---
 title: Flarum SSO Extension
+description: "Single Sign On for Flarum: a bridge between your forum and your auth system."
+badge: Flarum extension
+tone: primary
 ---
 
 <div class="center">

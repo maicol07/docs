@@ -1,5 +1,7 @@
 ---
 title: Flarum SSO PHP Premium Addon - Installation Instructions
+badge: Premium
+tone: primary
 ---
 
 Thank you for buying the premium addon. Here are the instructions on how to install the addon and keep it updated:

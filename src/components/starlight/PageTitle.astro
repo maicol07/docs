@@ -1,0 +1,49 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+const { entry, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const { title, description, badge, tone } = entry.data;
+
+type Entries = StarlightRouteData['sidebar'];
+interface Crumb {
+	label: string;
+	href: string;
+}
+
+const firstHref = (entries: Entries): string =>
+	entries[0].type === 'link' ? entries[0].href : firstHref(entries[0].entries);
+
+/** Sidebar groups containing the current page, outermost first, each linking to its first page. */
+function groupTrail(entries: Entries): Crumb[] | null {
+	for (const item of entries) {
+		if (item.type === 'link') {
+			if (item.isCurrent) return [];
+		} else {
+			const inner = groupTrail(item.entries);
+			if (inner) return [{ label: item.label, href: firstHref(item.entries) }, ...inner];
+		}
+	}
+	return null;
+}
+const trail = groupTrail(sidebar) ?? [];
+---
+
+<nav class="m3-breadcrumb m3-desktop-only" aria-label="Breadcrumb">
+	<a href={siteTitleHref}>Docs</a>
+	{trail.map(({ label, href }) => (<><span aria-hidden="true">/</span><a href={href}>{label}</a></>))}
+	<span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+</nav>
+<md-chip-set class="m3-breadcrumb-chips m3-mobile-only" aria-label="Breadcrumb">
+	{trail.map(({ label, href }) => <md-assist-chip label={label} href={href}></md-assist-chip>)}
+</md-chip-set>
+
+<section class={`m3-page-hero m3-tone-${tone}`} data-rise>
+	<svg class="m3-hero-deco" width="220" height="220" viewBox="0 0 48 48" aria-hidden="true">
+		<g><circle cx="16" cy="16" r="12"></circle><circle cx="32" cy="16" r="12"></circle><circle cx="16" cy="32" r="12"></circle><circle cx="32" cy="32" r="12"></circle></g>
+	</svg>
+	<div class="m3-page-hero-copy">
+		{badge && <span class="m3-label-badge">{badge}</span>}
+		<h1 id="_top">{title}</h1>
+		{description && <p>{description}</p>}
+	</div>
+</section>

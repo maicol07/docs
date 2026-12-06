@@ -1,0 +1,40 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import SidebarEntries from './SidebarEntries.astro';
+
+type Entry = StarlightRouteData['sidebar'][number];
+interface Section {
+	label?: string;
+	entries: Entry[];
+}
+
+const { sidebar, siteTitleHref, entry } = Astro.locals.starlightRoute;
+const isHome = entry.data.template === 'splash';
+
+// One segmented list per top-level group; consecutive top-level links share an unlabeled list.
+const sections = sidebar.reduce<Section[]>((acc, item) => {
+	const last = acc.at(-1);
+	if (item.type === 'group') acc.push({ label: item.label, entries: item.entries });
+	else if (last && !last.label) last.entries.push(item);
+	else acc.push({ entries: [item] });
+	return acc;
+}, []);
+---
+
+<div class="m3-nav">
+	<div class="list list-segmented">
+		<a href={siteTitleHref} class:list={['list-item ripple focus-ring-inner m3-nav-item', { checked: isHome }]} aria-current={isHome ? 'page' : undefined}>
+			<span class="list-item-content">Home</span>
+		</a>
+	</div>
+	{
+		sections.map(({ label, entries }) => (
+			<>
+				{label && <div class="m3-nav-overline">{label}</div>}
+				<div class="list list-segmented">
+					<SidebarEntries entries={entries} nested={false} />
+				</div>
+			</>
+		))
+	}
+</div>

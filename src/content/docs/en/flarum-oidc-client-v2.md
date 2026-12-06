@@ -1,6 +1,8 @@
 ---
 title: Flarum OpenID Connect Client
 description: An extension for Flarum to connect to an OpenID Provider
+badge: Premium extension
+tone: tertiary
 ---
 
 <div class="center">

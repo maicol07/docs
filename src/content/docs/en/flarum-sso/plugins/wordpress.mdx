@@ -1,7 +1,12 @@
 ---
 title: WordPress Plugin
 description: WordPress Plugin for Flarum SSO Extension
+badge: Plugin
+tone: primary
 ---
+
+import Tabs from "../../../../../components/Tabs.astro";
+import TabItem from "../../../../../components/TabItem.astro";
 
 ## Requirements
 - PHP 7.3+
@@ -13,24 +18,39 @@ You need to create a random token (for security purposes it is better if this is
 You only need to set the `key` column and the `user_id` one. In the first one write your new generated token and in the latter your admin user id.
 
 ## Installation
-Before the following steps, be sure to have done pre-installation steps.
+:::note[Before you start]
+Be sure to have done the [pre-installation](#pre-installation) steps.
+:::
 
-#### Automatic installation
-You can find the plugin in the [WordPress plugin Directory](https://wordpress.org/plugins/sso-flarum/).
-So you can download it from your WP site in Plugins --> Add new.
-**Warning! This method can fail! If the plugin activation fails then try one of the methods below**
+<Tabs label="Installation method" labels={["From WP admin", "Upload .zip", "Manual with dependencies"]}>
+<TabItem>
 
-#### Manual installation
-Download the zip from the [releases page](https://github.com/maicol07/flarum_sso_wp_plugin/releases) and upload it to WordPress.
+1. In your WordPress site go to **Plugins › Add new**.
+2. Search for the plugin, which is published in the [WordPress plugin Directory](https://wordpress.org/plugins/sso-flarum/), then install and activate it.
 
-#### Manual installation with manual dependencies installation
+:::caution
+This method can fail! If the plugin activation fails then try one of the other methods.
+:::
+
+</TabItem>
+<TabItem>
+
+1. Download the zip from the [releases page](https://github.com/maicol07/flarum_sso_wp_plugin/releases).
+2. Upload it to WordPress.
+
+</TabItem>
+<TabItem>
+
 1. Download the plugin from the [WP plugin repo](https://github.com/maicol07/flarum_sso_wp_plugin) via WP dashboard or manually via the browser (in this case you need to extract the zip into the plugin folder (`/wp-content/plugins/`) of your WordPress instance and rename the folder to `sso-flarum`).
 2. You have to install the dependencies with Composer [(?)](https://github.com/delight-im/Knowledge/blob/master/Composer%20(PHP).md). So execute this command on your server (you can also do this on your local machine before uploading to the server) in the plugin folder:
-```
-composer install --no-dev
-```
+   ```sh
+   composer install --no-dev
+   ```
 3. Upload the compiled plugin to your WordPress plugin
 4. Activate the plugin from the Plugins menu.
+
+</TabItem>
+</Tabs>
 
 #### ⚠️ PHP versions support/drop notice
 PHP versions will be supported until its [EOL](https://www.php.net/supported-versions.php).

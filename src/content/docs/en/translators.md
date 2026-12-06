@@ -1,6 +1,8 @@
 ---
 title: Translators guide
 description: Guide for who wants to become a translator!
+badge: Community
+tone: tertiary
 ---
 
 If you came here across the web, you want to become one of our translators. As you may know, we offer community-crowded translations, which means that our translations are made by community users like you. So, how can you become a translator? You need to follow some steps in order to start translating a project.

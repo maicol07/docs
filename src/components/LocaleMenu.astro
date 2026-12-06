@@ -1,0 +1,19 @@
+---
+import { LOCALES, localizedPath } from '../locales.mjs';
+
+interface Props {
+	id: string;
+}
+const { id } = Astro.props;
+const { locale } = Astro.locals.starlightRoute;
+---
+
+<md-gb-menu id={id} popover>
+	{
+		Object.entries(LOCALES).map(([code, { label, lang }]) => (
+			<md-gb-menu-item data-href={localizedPath(Astro.url.pathname, code)} lang={lang} aria-current={code === locale ? 'true' : undefined}>
+				{label}
+			</md-gb-menu-item>
+		))
+	}
+</md-gb-menu>

@@ -1,6 +1,8 @@
 ---
 title: Client API per Flarum
 description: Un ponte tra il tuo progetto e Flarum
+badge: Libreria PHP
+tone: primary
 ---
 
 ![flarum-api-client.png](/flarum-api-client/flarum-api-client.png)

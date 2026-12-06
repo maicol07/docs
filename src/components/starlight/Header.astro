@@ -1,0 +1,17 @@
+---
+import LanguageSelect from './LanguageSelect.astro';
+import Search from './Search.astro';
+import SiteTitle from './SiteTitle.astro';
+import SocialIcons from './SocialIcons.astro';
+import ThemeSelect from './ThemeSelect.astro';
+---
+
+<div class="m3-header">
+	<SiteTitle />
+	<Search />
+	<div class="m3-header-actions print:hidden">
+		<div class="m3-desktop-only"><LanguageSelect /></div>
+		<ThemeSelect />
+		<div class="m3-desktop-only"><SocialIcons /></div>
+	</div>
+</div>

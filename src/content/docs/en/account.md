@@ -1,6 +1,8 @@
 ---
 title: Maicol07 Account
 description: What is Maicol07 Account?
+badge: Service
+tone: tertiary
 ---
 
 Maicol07 Account is an SSO authentication and closed-source user management system developed by [Maicol Battistini (maicol07)](https://maicol07.it).
