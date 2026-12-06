@@ -13,6 +13,7 @@ const { topics } = Astro.locals.starlightSidebarTopics;
 			<a href={topic.link} class:list={['m3-topic ripple focus-ring-inner', { checked: topic.isCurrent }]} aria-current={topic.isCurrent ? 'page' : undefined}>
 				{topic.icon && <Icon name={topic.icon} />}
 				{topic.label}
+				{topic.badge && <span class="m3-topic-badge">{topic.badge.text}</span>}
 			</a>
 		))
 	}

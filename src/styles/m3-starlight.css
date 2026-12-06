@@ -143,6 +143,13 @@ pre {
 	background: var(--md-sys-color-secondary-container);
 	color: var(--md-sys-color-on-secondary-container);
 }
+.m3-topic-badge {
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-sm);
+	background: var(--md-sys-color-surface-container-highest);
+	color: var(--md-sys-color-on-surface-variant);
+}
 @media (max-width: 49.99rem) {
 	.m3-topics {
 		flex-wrap: wrap;

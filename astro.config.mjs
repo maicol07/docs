@@ -113,7 +113,13 @@ export default defineConfig({
 						},
 						{ label: 'Flarum OIDC', link: 'flarum-oidc-client/', icon: 'padlock', items: ['flarum-oidc-client'] },
 						{ label: 'Flarum API Client', link: 'flarum-api-client/', icon: 'seti:php', items: ['flarum-api-client'] },
-						{ label: 'Modpack Sphaxifier', link: 'modpack-sphaxifier/', icon: 'random', items: ['modpack-sphaxifier'] },
+						{
+							label: 'Modpack Sphaxifier',
+							link: 'modpack-sphaxifier/',
+							icon: 'random',
+							badge: { text: { en: 'Archived', it: 'Archiviato' } },
+							items: ['modpack-sphaxifier'],
+						},
 						{
 							label: 'Account',
 							link: 'account/',
