@@ -1,5 +1,6 @@
 ---
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import Topics from '../Topics.astro';
 import SidebarEntries from './SidebarEntries.astro';
 
 type Entry = StarlightRouteData['sidebar'][number];
@@ -21,6 +22,7 @@ const sections = sidebar.reduce<Section[]>((acc, item) => {
 }, []);
 ---
 
+<Topics class="m3-mobile-only" />
 <div class="m3-nav">
 	<div class="list list-segmented">
 		<a href={siteTitleHref} class:list={['list-item ripple focus-ring-inner m3-nav-item', { checked: isHome }]} aria-current={isHome ? 'page' : undefined}>

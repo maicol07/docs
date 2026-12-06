@@ -99,9 +99,55 @@ pre {
 }
 .m3-header {
 	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	height: 100%;
+}
+.m3-header-row {
+	display: flex;
 	align-items: center;
 	gap: 1rem;
-	height: 100%;
+	flex: 1;
+}
+@media (min-width: 50rem) {
+	/* Extra room for the topic tabs row (0.5rem gap + 2.5rem + 0.75rem padding); same selectors as the base value to win specificity. */
+	:root,
+	:root[data-theme='light'] {
+		--sl-nav-height: 8.75rem;
+	}
+}
+
+/* ---------- Topic tabs (header on desktop, drawer on mobile) ---------- */
+.m3-topics {
+	display: flex;
+	gap: 0.5rem;
+	padding-block-end: 0.75rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.m3-topic {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+	height: 2.5rem;
+	padding-inline: 1rem;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-lg);
+	color: var(--md-sys-color-on-surface-variant);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.m3-topic.checked {
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+}
+@media (max-width: 49.99rem) {
+	.m3-topics {
+		flex-wrap: wrap;
+		padding: 0 0 0.75rem;
+	}
 }
 .m3-site-title {
 	display: flex;

@@ -2,6 +2,7 @@
 import { readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
 
@@ -72,25 +73,49 @@ export default defineConfig({
 				Pagination: './src/components/starlight/Pagination.astro',
 				Footer: './src/components/starlight/Footer.astro',
 			},
-			sidebar: [
-				{
-					label: 'Flarum SSO',
-					items: [
-						'flarum-sso/ext',
+			plugins: [
+				starlightSidebarTopics(
+					[
 						{
-							label: 'PHP Plugin',
-							translations: { it: 'Plugin PHP' },
-							items: ['flarum-sso/plugins/php', 'flarum-sso/plugins/php/addons-install', 'flarum-sso/plugins/php/upgrade'],
+							label: 'Flarum SSO',
+							link: 'flarum-sso/ext/',
+							icon: 'puzzle',
+							items: [
+								{ label: 'Extension', translations: { it: 'Estensione' }, slug: 'flarum-sso/ext' },
+								{
+									label: 'PHP Plugin',
+									translations: { it: 'Plugin PHP' },
+									items: [
+										{ label: 'Overview', translations: { it: 'Panoramica' }, slug: 'flarum-sso/plugins/php' },
+										{ label: 'Premium addon install', translations: { it: 'Installazione addon Premium' }, slug: 'flarum-sso/plugins/php/addons-install' },
+										{ label: 'Upgrade notes', translations: { it: 'Note di aggiornamento' }, slug: 'flarum-sso/plugins/php/upgrade' },
+									],
+								},
+								{ label: 'WordPress Plugin', translations: { it: 'Plugin WordPress' }, slug: 'flarum-sso/plugins/wordpress' },
+							],
 						},
-						'flarum-sso/plugins/wordpress',
+						{ label: 'Flarum OIDC', link: 'flarum-oidc-client/', icon: 'padlock', items: ['flarum-oidc-client'] },
+						{ label: 'Flarum API Client', link: 'flarum-api-client/', icon: 'seti:php', items: ['flarum-api-client'] },
+						{ label: 'Modpack Sphaxifier', link: 'modpack-sphaxifier/', icon: 'random', items: ['modpack-sphaxifier'] },
+						{
+							label: 'Account',
+							link: 'account/',
+							icon: 'setting',
+							items: [{ label: 'Overview', translations: { it: 'Panoramica' }, slug: 'account' }, 'account/login-signup'],
+						},
+						{
+							label: 'Info',
+							link: 'legal/terms/',
+							icon: 'information',
+							items: [
+								{ label: 'Legal', translations: { it: 'Note legali' }, items: [{ autogenerate: { directory: 'legal' } }] },
+								'translators',
+							],
+						},
 					],
-				},
-				'flarum-oidc-client',
-				'flarum-api-client',
-				'modpack-sphaxifier',
-				{ label: 'Account', items: ['account', 'account/login-signup'] },
-				{ label: 'Legal', translations: { it: 'Note legali' }, items: [{ autogenerate: { directory: 'legal' } }] },
-				'translators',
+					// The home page is a splash page without a topic.
+					{ exclude: ['/en', '/it'] },
+				),
 			],
 		}),
 	],
