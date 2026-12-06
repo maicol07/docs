@@ -1,0 +1,10 @@
+/* Legacy WikiJS content classes */
+.center {
+  text-align: center;
+}
+img.right {
+  float: right;
+  max-width: 50%;
+  margin-inline-start: 1rem;
+}
+
