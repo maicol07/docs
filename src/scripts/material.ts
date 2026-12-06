@@ -23,11 +23,17 @@ document.addEventListener('click', (event) => {
 	if (item?.dataset.href) location.assign(item.dataset.href);
 });
 
+let menuCount = 0;
+
 /**
  * Wires an opener to an <md-gb-menu popover>. The menu is CSS-anchored to the opener via the
  * popover `source`. A press that light-dismissed the menu must not reopen it.
  */
 export function bindMenu(menu: HTMLElement, opener: HTMLElement): void {
+	// Explicit anchor: the implicit one from `source` is dropped on hide, mid exit transition.
+	const anchor = `--m3-menu-anchor-${++menuCount}`;
+	opener.style.setProperty('anchor-name', anchor);
+	menu.style.setProperty('position-anchor', anchor);
 	let wasOpen = false;
 	opener.addEventListener('pointerdown', () => {
 		wasOpen = menu.matches(':popover-open');

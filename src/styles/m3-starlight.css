@@ -763,8 +763,14 @@ md-gb-icon-button::part(icon-btn) {
 }
 
 /* ---------- Menus (md-gb-menu, CSS-anchored popovers) ---------- */
+/* The gb shadow styles apply these only while :popover-open; keeping them always lets the exit transition run in place. */
 md-gb-menu {
+	position-area: end span-end;
 	position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+	border: none;
+	overflow: visible;
+	background: none;
+	padding: 0;
 }
 /* Openers at the bottom of the viewport (FAB, navigation bar) open upwards. */
 .m3-menu-above,
