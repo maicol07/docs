@@ -261,8 +261,12 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 .m3-nav .list-item-static {
 	--container-height: 36px;
 }
+/* Nesting indents the whole segment (tree-like) instead of only shifting the label inside a full-width one. */
 .m3-nav-nested {
-	padding-inline-start: 1.75rem;
+	margin-inline-start: 1rem;
+}
+.m3-nav-nested:not(.checked) {
+	--label-text-color: var(--md-sys-color-on-surface-variant);
 }
 .m3-nav-subgroup {
 	font-weight: 500;
