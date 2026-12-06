@@ -2,6 +2,7 @@
 import { readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightLinksValidator from 'starlight-links-validator';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
@@ -75,6 +76,12 @@ export default defineConfig({
 				Footer: './src/components/starlight/Footer.astro',
 			},
 			plugins: [
+				starlightLinksValidator({
+					// Untranslated pages are served by Starlight's locale fallback.
+					errorOnFallbackPages: false,
+					// Rendered by Changelog.astro outside the Markdown, so the validator can't see it.
+					exclude: ['#changelog'],
+				}),
 				starlightSidebarTopics(
 					[
 						{
