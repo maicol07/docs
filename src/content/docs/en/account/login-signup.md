@@ -17,5 +17,5 @@ To use a component of the network that requires authentication you need to have 
 
 You can login with your username/password on [Maicol07 Account](https://account.maicol07.it) and then press the *Login* button. You can also check the remind me checkbox to automatically login the next time you want to sign in! You can signin with a social provider like Google or Facebook
 
-If you have enabled [Two Factor Authentication](account/twofactor) you need to enter your 2FA auth code in your authenticator app (like Authy).
+If you have enabled Two Factor Authentication you need to enter your 2FA auth code in your authenticator app (like Authy).
 ![login-twofactor](/img/login-twofactor.png "2FA auth code request when you login")

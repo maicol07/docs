@@ -73,7 +73,7 @@ Yes, as long as you're using a plugin that provides OpenID Connect features. For
 Use this extension: [Third Party Login Only](https://discuss.flarum.org/d/28424-third-party-login-only-block-standard-login)
 This way, you can only login/signup through OIDC.
 :::caution
-Don't enable the "Replace Sign In and Sign Up button with FoF Passport login (oAuth)" option in the Third Party Login Only since it doesn't work with this extension. Instead, you can achieve the same result with the "SSO Mode" (see [Configuration](#Configuration) below)
+Don't enable the "Replace Sign In and Sign Up button with FoF Passport login (oAuth)" option in the Third Party Login Only since it doesn't work with this extension. Instead, you can achieve the same result with the "SSO Mode" (see [Configuration](#configuration) below)
 :::
 
 ## Installation
