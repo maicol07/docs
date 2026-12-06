@@ -382,6 +382,25 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	}
 }
 
+/* ---------- Docs pane: page on surface-container-low, article as a raised surface pane ---------- */
+:root[data-has-sidebar] body,
+:root[data-has-sidebar] .page > .header {
+	background: var(--md-sys-color-surface-container-low);
+}
+:root[data-has-sidebar] main {
+	margin: 0 1rem 1.5rem;
+	border-radius: var(--md-sys-shape-corner-xl);
+	background: var(--md-sys-color-surface);
+}
+:root[data-has-sidebar] .content-panel {
+	border-top: 0;
+}
+@media (max-width: 49.99rem) {
+	:root[data-has-sidebar] main {
+		margin-inline: 0.5rem;
+	}
+}
+
 /* ---------- Markdown content ---------- */
 .sl-markdown-content h2 {
 	font-size: 2rem;
