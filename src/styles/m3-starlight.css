@@ -160,16 +160,17 @@ pre {
 	font-stretch: 112%;
 	white-space: nowrap;
 }
-.m3-site-title-sub {
+.m3-brand {
+	font-family: Anta, sans-serif;
+	font-size: 1.5em;
 	font-weight: 400;
+	color: var(--md-sys-color-secondary, #1a237e);
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+}
+.m3-site-title-sub {
+	font-size: 0.6em;
 	color: var(--md-sys-color-on-surface-variant);
-}
-.m3-logo g {
-	fill: var(--md-sys-color-primary);
-}
-.m3-logo text {
-	fill: var(--md-sys-color-on-primary);
-	font: 800 14px var(--md-ref-typeface-plain);
 }
 m3-search {
 	flex: 1;
@@ -211,7 +212,7 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	}
 	.m3-logo {
 		width: 32px;
-		height: 32px;
+		height: auto;
 	}
 	m3-search {
 		justify-content: flex-end;

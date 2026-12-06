@@ -67,8 +67,7 @@
 	.m3-toc {
 		animation-delay: 0.3s;
 	}
-	.m3-hero-deco,
-	.m3-site-title:hover .m3-logo {
+	.m3-hero-deco {
 		animation: m3-spin 36s linear infinite;
 	}
 

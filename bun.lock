@@ -7,6 +7,7 @@
       "dependencies": {
         "@astrojs/starlight": "^0.43.2",
         "@fontsource-variable/roboto-flex": "^5.3.0",
+        "@fontsource/anta": "^5.3.1",
         "@fontsource/roboto-mono": "^5.3.0",
         "@material/material-color-utilities": "^0.4.0",
         "@material/web": "^2.5.0",
@@ -112,6 +113,8 @@
     "@expressive-code/plugin-text-markers": ["@expressive-code/plugin-text-markers@0.44.4", "", { "dependencies": { "@expressive-code/core": "^0.44.4" } }, "sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg=="],
 
     "@fontsource-variable/roboto-flex": ["@fontsource-variable/roboto-flex@5.3.0", "", {}, "sha512-bOxckUy0qXNRjhV6e4pcHGSvptix4ZRD1uaj5Za8h+p3qrb2GL4U4TQdpVmPSy0SmqwldfD+JJqEKdF68EyiAw=="],
+
+    "@fontsource/anta": ["@fontsource/anta@5.3.1", "", {}, "sha512-XjZl+WcfCRzqui6Ux9Ko6ayEpnws5NfK59xN3HytX8+UN1e04jjwhz8gNygMgCVIgJ3Us5p5sPt8rPAk+QdbnA=="],
 
     "@fontsource/roboto-mono": ["@fontsource/roboto-mono@5.3.0", "", {}, "sha512-yhwplHMHW9dCk+1pZuERfcJe+K3rosGVZEoK0XktkxRSqQ9qsipSwwiuW2/8Qmtp9lzu3Ixa/ie4BMH3i8CkZQ=="],
 

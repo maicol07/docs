@@ -47,6 +47,7 @@ export default defineConfig({
 			customCss: [
 				'@fontsource-variable/roboto-flex/full.css',
 				'@fontsource/roboto-mono/400.css',
+				'@fontsource/anta/400.css',
 				'@material/web/labs/gb/styles/m3.css',
 				'@material/web/labs/gb/components/ripple/ripple.css',
 				'@material/web/labs/gb/components/focus/focus-ring.css',
