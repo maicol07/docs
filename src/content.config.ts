@@ -12,7 +12,6 @@ const CHANGELOG_SOURCES = {
 	'flarum-sso-php-plugin': 'https://raw.githubusercontent.com/maicol07/flarum_sso_php_plugin/HEAD/CHANGELOG.md',
 	'flarum-sso-wp-plugin': 'https://raw.githubusercontent.com/maicol07/flarum_sso_wp_plugin/HEAD/CHANGELOG.md',
 	'flarum-oidc-client': 'src/changelogs/flarum-oidc-client.md',
-	'flarum-oidc-client-v2': 'src/changelogs/flarum-oidc-client-v2.md',
 	'modpack-sphaxifier': 'src/changelogs/modpack-sphaxifier.md',
 } as const;
 type ChangelogProject = keyof typeof CHANGELOG_SOURCES;

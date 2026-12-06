@@ -16,7 +16,12 @@ const legacyRedirects = Object.fromEntries(
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://docs.maicol07.it',
-	redirects: legacyRedirects,
+	redirects: {
+		...legacyRedirects,
+		// Legacy v2 docs removed: v3 is the only maintained version.
+		'/en/flarum-oidc-client-v2': '/en/flarum-oidc-client',
+		'/flarum-oidc-client-v2': '/en/flarum-oidc-client',
+	},
 	vite: {
 		plugins: [cssModuleScripts()],
 		// Pre-bundling bypasses plugin transforms, leaving gb's CSS module imports broken in dev.
@@ -80,7 +85,7 @@ export default defineConfig({
 						'flarum-sso/plugins/wordpress',
 					],
 				},
-				{ label: 'Flarum OIDC Client', items: ['flarum-oidc-client-v2', 'flarum-oidc-client'] },
+				'flarum-oidc-client',
 				'flarum-api-client',
 				'modpack-sphaxifier',
 				{ label: 'Account', items: ['account', 'account/login-signup'] },
