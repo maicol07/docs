@@ -1,5 +1,3 @@
 files:
-  - source: /src/content/docs/**/*.md*
-    ignore:
-      - /src/content/docs/it/**/*
+  - source: /src/content/docs/en/**/*.md*
     translation: /src/content/docs/%two_letters_code%/**/%original_file_name%
