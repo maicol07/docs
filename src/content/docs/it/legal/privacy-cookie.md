@@ -2,7 +2,9 @@
 title: Informativa sulla privacy e sui cookie
 description: Come utilizziamo i tuoi dati
 badge: Note legali
-tone: neutral
+tone: primary
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 ## Informativa in breve

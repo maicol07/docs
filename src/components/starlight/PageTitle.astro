@@ -26,6 +26,18 @@ function groupTrail(entries: Entries): Crumb[] | null {
 	return null;
 }
 const trail = groupTrail(sidebar) ?? [];
+
+/** Links of the sidebar group holding the current page. */
+function siblingLinks(entries: Entries): Extract<Entries[number], { type: 'link' }>[] | null {
+	const links = entries.filter((item) => item.type === 'link');
+	if (links.some((item) => item.isCurrent)) return links;
+	for (const item of entries) {
+		const inner = item.type === 'group' ? siblingLinks(item.entries) : null;
+		if (inner) return inner;
+	}
+	return null;
+}
+const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) : [];
 ---
 
 <nav class="m3-breadcrumb m3-desktop-only" aria-label="Breadcrumb">
@@ -45,5 +57,14 @@ const trail = groupTrail(sidebar) ?? [];
 		{badge && <span class="m3-label-badge">{badge}</span>}
 		<h1 id="_top">{title}</h1>
 		{description && <p>{description}</p>}
+		{legalDocs.length > 1 && (
+			<nav class="m3-legal-docs" aria-label={trail.at(-1)?.label}>
+				{legalDocs.map(({ label, href, isCurrent }) => (
+					<md-gb-button href={href} size="sm" color={isCurrent ? 'filled' : 'outlined'} aria-current={isCurrent ? 'page' : undefined}>
+						{label}
+					</md-gb-button>
+				))}
+			</nav>
+		)}
 	</div>
 </section>

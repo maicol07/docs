@@ -1,11 +1,13 @@
 // @ts-check
 import { readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
+import { legalSections } from './src/legal-sections.mjs';
 
 /** Old unprefixed English paths (pre-`/en/` builds) → their `/en/` equivalents. */
 const legacyRedirects = Object.fromEntries(
@@ -24,6 +26,7 @@ export default defineConfig({
 		'/en/flarum-oidc-client-v2': '/en/flarum-oidc-client',
 		'/flarum-oidc-client-v2': '/en/flarum-oidc-client',
 	},
+	markdown: { processor: satteri({ hastPlugins: [legalSections] }) },
 	vite: {
 		plugins: [cssModuleScripts()],
 		// Pre-bundling bypasses plugin transforms, leaving gb's CSS module imports broken in dev.

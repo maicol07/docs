@@ -2,7 +2,9 @@
 title: Privacy & Cookie Policy
 description: How we use your data
 badge: Legal
-tone: neutral
+tone: primary
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 ## Information in brief

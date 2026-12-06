@@ -2,7 +2,9 @@
 title: Terms and conditions
 description: What you can and can't do with our softwares
 badge: Legal
-tone: neutral
+tone: primary
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 These Terms apply to all software, services and web applications, designed, developed and offered by Maicol07, licensed or made available to you, including support tools, web portals, community forums and services that directly support their use, related documentation and any updates or upgrades to any of the foregoing (collectively, the "Software" hereafter). These Terms also apply to programs made available to you under a purchased license or related agreement where these Terms are invoked.

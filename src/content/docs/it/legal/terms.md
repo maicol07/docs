@@ -2,7 +2,9 @@
 title: Termini e condizioni d'uso
 description: Cosa puoi fare e cosa non puoi fare con i nostri software
 badge: Note legali
-tone: neutral
+tone: primary
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 I presenti Termini riguardano tutti i software, servizi e le applicazioni web, progettati, sviluppati e offerti da Maicol07, concesse in licenza o rese disponibili all’utente, compresi strumenti di supporto, portali web, forum della community e servizi che ne supportano direttamente l’uso, la relativa documentazione e qualsiasi aggiornamento o upgrade di uno dei suddetti (congiuntamente il "Software" da qui in avanti). I presenti Termini si applicano anche ai programmi messi a disposizione dell’utente nell’ambito di una licenza acquistata o di un contratto correlato, laddove siano richiamati i presenti Termini.
