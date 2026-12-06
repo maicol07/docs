@@ -3,6 +3,7 @@ title: WordPress Plugin
 description: WordPress Plugin for Flarum SSO Extension
 badge: Plugin
 tone: primary
+changelog: flarum-sso-wp-plugin
 ---
 
 import Tabs from "../../../../../components/Tabs.astro";
@@ -196,73 +197,3 @@ Flarum won't login the user if the credentials don't satisfy these rules. It is 
 ## Links
 - [Github](https://github.com/maicol07/flarum_sso_php_plugin)
 - [API Docs](https://maicol07.github.io/flarum_sso_php_plugin/)
-
-## Changelog
-Major changes are marked with :exclamation:
-Breaking changes are marked with :boom:
-
-### 2.2.1
-- 🔥 Removed automatic composer installer due to issues
-- 🐛 Fixed exceptions and errors (CA Cert path and composer autoloader)
-
-### 2.2
-- **Updated in the WP repo (should be up within minutes)**
-- ✨ Automatic composer installer
-- ✨ Added option to toggle avatars auto sync
-- 🐛 Return a previously triggered error during login
-- 🐛 Use SSL cert path when trying to verify SSL
-- 🐛 Fixed user image always set to gravatar default
-
-### 2.1
-- All the changes from PHP plugin
-- :bug: Fixed [FSSOE-16](https://tracker.maicol07.it/issue/FSSOE-16)
-### 2.0 - The modular update (2020-11-02)
-:boom: Requires PHP 7.2+ and the JSON extension
-#### :heavy_plus_sign: Added
-- All the changes from PHP plugin
-- :pencil2: When an user is updated, it will get updated in Flarum too
-- :art: New settings page design
-- Detached plugin settings from addons ones
-- Supported login with email and password [`#FSSOE-11`](https://tracker.maicol07.it/issue/FSSOE-11)
-
-#### :star: Improvements
-- :memo: Revamped docs
-
-#### :hammer_and_wrench: Fixes
-- :bug: :envelope: Can't update email [`#FSSOE-12`](https://tracker.maicol07.it/issue/FSSOE-12)
-- :rotating_light: Exception on login in some cases [`#FSSOE-10`](https://tracker.maicol07.it/issue/FSSOE-10)
-
-### 1.2 (2020-04-22)
-#### :heavy_plus_sign: New Features
-- All the new features from the PHP plugin (added option to settings)
-
-#### :star: Improvements
-- Code style improvements
-- Updated dependencies
-
-#### :hammer_and_wrench: Fixes
-- Fixes from PHP plugin
-- Removing PRO key didn't deactivate PRO features
-- MEMBERPRESS: Groups weren't deleted if user has no memberships
-
-### 1.1.2 (2020-04-20)
-- Changes from PHP Plugin
-
-### 1.1 (2020-04-20)
-#### :heavy_plus_sign: New Features
-- All the new features from the PHP plugin
-- :exclamation: Plugin has been renamed, so follow the [upgrade](https://maicol07-docs.maicol07.now.sh/docs/en/flarum_sso/plugin/upgrade) instructions.
-- Memberpress Integration: change password, forgot password links now redirects to WP
-- Finally available in the [WordPress Plugin Directory](https://wordpress.org/plugins/sso-flarum/)
-#### :star: Improvements
-- Code style improvements
-- Updated dependencies
-#### :hammer_and_wrench: Fixes
-- Fixes from PHP plugin + other fixes
-
-### 1.0 (2020-04-08)
-- All the new features in PHP plugin
-- New settings page
-- Paid PRO features (read more on Docs, link below)
-	- Memberpress plugin integration (PRO FEATURE)
-- Published to the WordPress Plugin Directory!

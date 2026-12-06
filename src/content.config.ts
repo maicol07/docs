@@ -1,7 +1,57 @@
+import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
+import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { parseChangelog } from './changelogs/parse';
+
+/** Changelog source per project: upstream CHANGELOG.md, or a local file when the repo has none public. */
+const CHANGELOG_SOURCES = {
+	'flarum-ext-sso': 'https://raw.githubusercontent.com/maicol07/flarum-ext-sso/HEAD/CHANGELOG.md',
+	'flarum-sso-php-plugin': 'https://raw.githubusercontent.com/maicol07/flarum_sso_php_plugin/HEAD/CHANGELOG.md',
+	'flarum-sso-wp-plugin': 'https://raw.githubusercontent.com/maicol07/flarum_sso_wp_plugin/HEAD/CHANGELOG.md',
+	'flarum-oidc-client': 'src/changelogs/flarum-oidc-client.md',
+	'flarum-oidc-client-v2': 'src/changelogs/flarum-oidc-client-v2.md',
+	'modpack-sphaxifier': 'src/changelogs/modpack-sphaxifier.md',
+} as const;
+type ChangelogProject = keyof typeof CHANGELOG_SOURCES;
+const PROJECTS = Object.keys(CHANGELOG_SOURCES) as [ChangelogProject, ...ChangelogProject[]];
+
+class ChangelogFetchError extends Error {}
+
+/** GET is idempotent: bounded retries with exponential backoff, final failure fails the build. */
+async function fetchText(url: string, attempts = 3): Promise<string> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			const response = await fetch(url);
+			if (response.ok) return await response.text();
+			if (response.status < 500) throw new ChangelogFetchError(`${url} responded ${response.status}`);
+			if (attempt >= attempts) throw new ChangelogFetchError(`${url} responded ${response.status}`);
+		} catch (error) {
+			if (error instanceof ChangelogFetchError || attempt >= attempts) throw error;
+		}
+		await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** attempt));
+	}
+}
+
+const changelogLoader: Loader = {
+	name: 'changelog-loader',
+	async load({ store, parseData, renderMarkdown, logger }) {
+		store.clear();
+		for (const project of PROJECTS) {
+			const source = CHANGELOG_SOURCES[project];
+			const markdown = source.startsWith('https://') ? await fetchText(source) : await readFile(source, 'utf8');
+			const releases = parseChangelog(markdown);
+			for (const [order, release] of releases.entries()) {
+				const id = `${project}/${release.version}`;
+				const data = await parseData({ id, data: { project, version: release.version, date: release.date, order } });
+				store.set({ id, data, rendered: await renderMarkdown(release.body) });
+			}
+			logger.info(`${project}: ${releases.length} releases`);
+		}
+	},
+};
 
 export const collections = {
 	docs: defineCollection({
@@ -12,7 +62,18 @@ export const collections = {
 				badge: z.string().optional(),
 				/** Hero container color role. */
 				tone: z.enum(['primary', 'tertiary', 'neutral']).default('primary'),
+				/** Appends the project's changelog to the page. */
+				changelog: z.enum(PROJECTS).optional(),
 			}),
+		}),
+	}),
+	changelogs: defineCollection({
+		loader: changelogLoader,
+		schema: z.object({
+			project: z.enum(PROJECTS),
+			version: z.string(),
+			date: z.string().nullable(),
+			order: z.number().int(),
 		}),
 	}),
 };

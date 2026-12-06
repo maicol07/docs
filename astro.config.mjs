@@ -61,6 +61,7 @@ export default defineConfig({
 				Sidebar: './src/components/starlight/Sidebar.astro',
 				PageTitle: './src/components/starlight/PageTitle.astro',
 				Hero: './src/components/starlight/Hero.astro',
+				MarkdownContent: './src/components/starlight/MarkdownContent.astro',
 				TableOfContents: './src/components/starlight/TableOfContents.astro',
 				MobileTableOfContents: './src/components/starlight/MobileTableOfContents.astro',
 				Pagination: './src/components/starlight/Pagination.astro',
