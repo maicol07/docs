@@ -7,7 +7,7 @@ changelog: flarum-oidc-client
 ---
 
 <div class="center">
-  <img src="https://extiverse.com/extension/maicol07/flarum-oidc-client/card.png" alt="Extiverse card">
+  <img src="https://extiverse.com/extension/maicol07/flarum-oidc-client/card.png" alt="Extiverse card" width="480">
   <img src="/flarum-oidc-client/flarum_oidc_client.png" alt="Flarum OpenID Connect Client logo" style="margin-top: 8px;">
   
 This extension enables users to login with an OpenID Connect (OIDC) provider. This method can be set to the only allowed method to login (SSO mode) or used as a complementary login method (like OAuth providers)
