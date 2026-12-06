@@ -24,6 +24,7 @@ Mostly for three reasons:
 3. If you want to use your auth system for other services/apps, OIDC is more reliable than my other SSO extension, since it adopts to an SSO standard other apps use.
 
 ### Screenshots
+| Screen | Screenshot |
 |---|---|
 | Button in login modal | ![login_modal.png](/flarum-oidc-client/login_modal.png) |
 | Buttons in user settings (non-SSO mode) | ![settings_buttons_oauth.png](/flarum-oidc-client/settings_buttons_oauth.png) |
