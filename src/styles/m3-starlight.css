@@ -151,14 +151,10 @@ m3-search > site-search > button[data-open-modal] {
 	align-items: center;
 	gap: 0.25rem;
 }
-.m3-theme-icon-light {
+m3-theme-toggle:not([data-pref='auto']) .m3-theme-icon-auto,
+m3-theme-toggle:not([data-pref='light']) .m3-theme-icon-light,
+m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	display: none;
-}
-:root[data-theme='dark'] .m3-theme-icon-dark {
-	display: none;
-}
-:root[data-theme='dark'] .m3-theme-icon-light {
-	display: inline;
 }
 @media (max-width: 49.99rem) {
 	.page > .header {

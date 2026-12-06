@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
 import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { parseChangelog } from './changelogs/parse';
 
 /** Changelog source per project: upstream CHANGELOG.md, or a local file when the repo has none public. */
@@ -67,6 +67,7 @@ export const collections = {
 			}),
 		}),
 	}),
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 	changelogs: defineCollection({
 		loader: changelogLoader,
 		schema: z.object({

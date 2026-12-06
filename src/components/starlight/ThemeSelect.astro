@@ -1,39 +1,66 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
+
+const options = [
+	{ value: 'auto', icon: 'laptop', label: Astro.locals.t('themeSelect.auto') },
+	{ value: 'light', icon: 'sun', label: Astro.locals.t('themeSelect.light') },
+	{ value: 'dark', icon: 'moon', label: Astro.locals.t('themeSelect.dark') },
+] as const;
 ---
 
-<m3-theme-toggle>
-	<md-gb-icon-button size="sm" aria-label={Astro.locals.t('themeSelect.accessibleLabel')}>
-		<Icon name="moon" class="m3-theme-icon-dark" />
-		<Icon name="sun" class="m3-theme-icon-light" />
+<m3-theme-toggle data-pref="auto">
+	<md-gb-icon-button size="sm" aria-label={Astro.locals.t('themeSelect.accessibleLabel')} aria-haspopup="menu">
+		{options.map(({ value, icon }) => <Icon name={icon} class={`m3-theme-icon-${value}`} />)}
 	</md-gb-icon-button>
+	<md-gb-menu popover>
+		{options.map(({ value, label }) => <md-gb-menu-item data-theme-value={value}>{label}</md-gb-menu-item>)}
+	</md-gb-menu>
 </m3-theme-toggle>
 
 <script>
+	import { bindMenu } from '../../scripts/material';
 	import { withViewTransition } from '../../scripts/motion';
 
-	// Same storage key as Starlight's ThemeProvider, which applies it before first paint.
+	type Pref = 'auto' | 'light' | 'dark';
+
+	// Same storage key as Starlight's ThemeProvider, which applies it before first paint ('' = system).
 	const STORAGE_KEY = 'starlight-theme';
 	const systemLight = matchMedia('(prefers-color-scheme: light)');
 
-	const storedTheme = (): string | null => {
+	const storedPref = (): Pref => {
 		try {
-			return localStorage.getItem(STORAGE_KEY) || null;
+			const value = localStorage.getItem(STORAGE_KEY);
+			return value === 'light' || value === 'dark' ? value : 'auto';
 		} catch {
-			return null;
+			return 'auto';
 		}
 	};
+	const resolve = (pref: Pref): 'light' | 'dark' => (pref === 'auto' ? (systemLight.matches ? 'light' : 'dark') : pref);
 
 	systemLight.addEventListener('change', () => {
-		if (!storedTheme()) document.documentElement.dataset.theme = systemLight.matches ? 'light' : 'dark';
+		if (storedPref() === 'auto') document.documentElement.dataset.theme = resolve('auto');
 	});
 
 	class M3ThemeToggle extends HTMLElement {
 		connectedCallback(): void {
 			const button = this.querySelector<HTMLElement>('md-gb-icon-button')!;
-			button.addEventListener('click', () => {
-				const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			const menu = this.querySelector<HTMLElement>('md-gb-menu')!;
+			bindMenu(menu, button);
+			this.show(storedPref());
+
+			menu.addEventListener('click', (event) => {
+				const pref = (event.target as Element).closest<HTMLElement>('[data-theme-value]')?.dataset.themeValue as Pref | undefined;
+				if (!pref) return;
+				menu.hidePopover();
+				this.show(pref);
+				try {
+					localStorage.setItem(STORAGE_KEY, pref === 'auto' ? '' : pref);
+				} catch {
+					// Storage blocked: the choice still applies for this page view.
+				}
+				const next = resolve(pref);
 				const root = document.documentElement;
+				if (root.dataset.theme === next) return;
 				root.classList.add('m3-theme-transition');
 				const transition = withViewTransition(() => {
 					root.dataset.theme = next;
@@ -50,12 +77,16 @@ import { Icon } from '@astrojs/starlight/components';
 					);
 				});
 				(transition?.finished ?? Promise.resolve()).finally(() => root.classList.remove('m3-theme-transition'));
-				try {
-					localStorage.setItem(STORAGE_KEY, next);
-				} catch {
-					// Storage blocked: the toggle still works for this page view.
-				}
 			});
+		}
+
+		/** Reflects the preference on the button icon and the menu's current item. */
+		private show(pref: Pref): void {
+			this.dataset.pref = pref;
+			for (const item of this.querySelectorAll<HTMLElement>('[data-theme-value]')) {
+				if (item.dataset.themeValue === pref) item.setAttribute('aria-current', 'true');
+				else item.removeAttribute('aria-current');
+			}
 		}
 	}
 	customElements.define('m3-theme-toggle', M3ThemeToggle);
