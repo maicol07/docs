@@ -10,6 +10,8 @@ interface Section {
 }
 
 const { sidebar } = Astro.locals.starlightRoute;
+// A single-page topic has nothing to navigate: hide its list (and the desktop pane, via CSS).
+const isSinglePage = sidebar.length === 1 && sidebar[0]?.type === 'link';
 
 // One segmented list per top-level group; consecutive top-level links share an unlabeled list.
 const sections = sidebar.reduce<Section[]>((acc, item) => {
@@ -22,7 +24,7 @@ const sections = sidebar.reduce<Section[]>((acc, item) => {
 ---
 
 <Topics class="m3-mobile-only" />
-<div class="m3-nav">
+<div class:list={['m3-nav', { 'm3-nav-single': isSinglePage }]} hidden={isSinglePage}>
 	{
 		sections.map(({ label, entries }) => (
 			<>

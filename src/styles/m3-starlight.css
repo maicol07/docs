@@ -226,6 +226,14 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 
 /* ---------- Sidebar (gb list, class API) ---------- */
+@media (min-width: 50rem) {
+	:root[data-has-sidebar]:has(.m3-nav-single) {
+		--sl-content-inline-start: 0rem;
+	}
+	.sidebar-pane:has(.m3-nav-single) {
+		display: none;
+	}
+}
 .sidebar-pane {
 	border-inline-end: 0;
 }
