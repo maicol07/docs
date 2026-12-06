@@ -30,7 +30,9 @@ const links = tocLinks(Astro.locals.starlightRoute);
 				.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
 				.filter((heading): heading is HTMLElement => heading !== null);
 			const update = (): void => {
-				const current = headings.findLast((heading) => heading.getBoundingClientRect().top < 120) ?? headings[0];
+				// Anchor jumps land headings at the scroll padding (it depends on the nav height): count those as passed.
+				const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
+				const current = headings.findLast((heading) => heading.getBoundingClientRect().top < offset) ?? headings[0];
 				for (const link of links) {
 					const active = link.hash === `#${current?.id}`;
 					link.classList.toggle('checked', active);
