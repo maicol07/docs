@@ -1,1 +1,7 @@
-{ "themeSelect.auto": "Sistema" }
+{
+	"themeSelect.auto": "Sistema",
+	"packagist.stable": "Ultima versione stabile",
+	"packagist.downloads": "Download totali",
+	"packagist.unstable": "Ultima versione instabile",
+	"packagist.license": "Licenza"
+}

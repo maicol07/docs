@@ -2,7 +2,15 @@
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 
 const { entry, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
-const { title, description, badge, tone, logo } = entry.data;
+const { title, description, badge, tone, logo, packagist } = entry.data;
+
+/** poser.pugx.org shield path → alt text key. */
+const PACKAGIST_SHIELDS = [
+	['v', 'packagist.stable'],
+	['downloads', 'packagist.downloads'],
+	['v/unstable', 'packagist.unstable'],
+	['license', 'packagist.license'],
+] as const;
 
 type Entries = StarlightRouteData['sidebar'];
 interface Crumb {
@@ -61,6 +69,13 @@ const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) :
 		{badge && <span class="m3-label-badge">{badge}</span>}
 		<h1 id="_top">{title}</h1>
 		{description && <p>{description}</p>}
+		{packagist && (
+			<a class="m3-hero-shields" href={`https://packagist.org/packages/${packagist}`}>
+				{PACKAGIST_SHIELDS.map(([path, key]) => (
+					<img src={`https://poser.pugx.org/${packagist}/${path}`} alt={Astro.locals.t(key)} height="20" />
+				))}
+			</a>
+		)}
 		{legalDocs.length > 1 && (
 			<nav class="m3-legal-docs" aria-label={trail.at(-1)?.label}>
 				{legalDocs.map(({ label, href, isCurrent }) => (

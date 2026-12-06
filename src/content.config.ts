@@ -63,12 +63,22 @@ export const collections = {
 				tone: z.enum(['primary', 'tertiary', 'neutral']).default('primary'),
 				/** Project logo (public path) shown in the hero instead of the decorative shape. */
 				logo: z.string().optional(),
+				/** Packagist package name (vendor/package): shows its shields in the hero. */
+				packagist: z.string().optional(),
 				/** Appends the project's changelog to the page. */
 				changelog: z.enum(PROJECTS).optional(),
 			}),
 		}),
 	}),
-	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({
+			extend: z.object({
+				'packagist.stable': z.string(),
+				'packagist.downloads': z.string(),
+				'packagist.unstable': z.string(),
+				'packagist.license': z.string(),
+			}),
+		}),
+	}),
 	changelogs: defineCollection({
 		loader: changelogLoader,
 		schema: z.object({

@@ -377,6 +377,13 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	font-size: 1.125rem;
 	line-height: 1.55;
 }
+.m3-hero-shields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	width: fit-content;
+	margin-top: 1.25rem;
+}
 .m3-label-badge {
 	display: inline-block;
 	padding: 0.375rem 0.875rem;
