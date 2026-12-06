@@ -249,6 +249,8 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	background: var(--md-sys-color-surface-container);
 }
 .m3-nav-item {
+	/* Starlight's `.right-sidebar-panel :where(a) { display: block }` outranks gb's layer and kills centering. */
+	display: flex;
 	/* Denser than gb's 56px default list item. */
 	--container-height: 40px;
 	--top-space: 6px;
