@@ -2,6 +2,11 @@
 .center {
   text-align: center;
 }
+/* Starlight makes images block-level: let logos center and badges flow in a row. */
+.center img {
+  display: inline-block;
+  vertical-align: middle;
+}
 img.right {
   float: right;
   max-width: 50%;
