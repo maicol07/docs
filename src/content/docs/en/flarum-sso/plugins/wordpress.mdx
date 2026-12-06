@@ -8,6 +8,7 @@ changelog: flarum-sso-wp-plugin
 
 import Tabs from "../../../../../components/Tabs.astro";
 import TabItem from "../../../../../components/TabItem.astro";
+import PayPalButton from "../../../../../components/PayPalButton.astro";
 
 ## Requirements
 - PHP 7.3+
@@ -100,25 +101,25 @@ You can pay with your preferred gateway.
 - Stripe supports Credit Cards and Bank Transfer (in some countries).
 <div class="payment-tables">
   <div>
-    
+
 ##### Monthly
 | Gateway name    | Stripe | PayPal |
 |-----------------|--------|--------|
 | Price           | 3,49 € | 3,49 € |
 | Commissions     | 5%     | 10%    |
 | Total Price     | 3,69 € | 3,84 € |
-| Payment buttons | <md-gb-button href="https://buy.stripe.com/dR67uL6sw5DSbG8cMN" color="filled" size="sm">Pay with Stripe</md-gb-button> | <div id="paypal-buttons-memberpress-monthly"></div> |
+| Payment buttons | <md-gb-button href="https://buy.stripe.com/dR67uL6sw5DSbG8cMN" color="filled" size="sm">Pay with Stripe</md-gb-button> | <PayPalButton planId="P-9K6904193Y760853RL6P6QSA" product="Flarum SSO MemberPress Addon (monthly)" /> |
 
   </div>
   <div>
-    
+
 ##### Yearly
-| Gateway name    | Stripe  | PayPal  | 
+| Gateway name    | Stripe  | PayPal  |
 |-----------------|---------|---------|
-| Price           | 34,99 € | 34,99 € |   
-| Commissions     | 5%      | 10%     |  
-| Total Price     | 36,74 € | 38,49 € |  
-| Payment buttons |<md-gb-button href="https://buy.stripe.com/5kA8yPg361nC5hK8wy" color="filled" size="sm">Pay with Stripe</md-gb-button> | <div id="paypal-buttons-memberpress-yearly"></div> | 
+| Price           | 34,99 € | 34,99 € |
+| Commissions     | 5%      | 10%     |
+| Total Price     | 36,74 € | 38,49 € |
+| Payment buttons |<md-gb-button href="https://buy.stripe.com/5kA8yPg361nC5hK8wy" color="filled" size="sm">Pay with Stripe</md-gb-button> | <PayPalButton planId="P-9GN77198CP737703ML6P6QFI" product="Flarum SSO MemberPress Addon (yearly)" /> |
 
   </div>
 </div>
@@ -142,25 +143,25 @@ You can pay with your preferred gateway.
 - Stripe supports Credit Cards and Bank Transfer (in some countries).
 <div class="payment-tables">
   <div>
-    
+
 ##### Monthly
 | Gateway name    | Stripe | PayPal |
 |-----------------|--------|--------|
 | Price           | 3,49 € | 3,49 € |
 | Commissions     | 5%     | 10%    |
 | Total Price     | 3,69 € | 3,84 € |
-| Payment buttons | <md-gb-button href="https://buy.stripe.com/aEU7uL0487M039C148" color="filled" size="sm">Pay with Stripe</md-gb-button> | <div id="paypal-buttons-jwt-monthly"></div> |
+| Payment buttons | <md-gb-button href="https://buy.stripe.com/aEU7uL0487M039C148" color="filled" size="sm">Pay with Stripe</md-gb-button> | <PayPalButton planId="P-7KT74349FR0000626L6P6GQI" product="Flarum SSO JWT Addon (monthly)" /> |
 
   </div>
   <div>
-    
+
 ##### Yearly
 | Gateway name    | Stripe  | PayPal  |
 |-----------------|---------|---------|
 | Price           | 34,99 € | 34,99 € |
 | Commissions     | 5%      | 10%     |
 | Total Price     | 36,74 € | 38,49 € |
-| Payment buttons | <md-gb-button href="https://buy.stripe.com/4gw2ar18ceaodOgbIL" color="filled" size="sm">Pay with Stripe</md-gb-button> | <div id="paypal-buttons-jwt-yearly"></div> |
+| Payment buttons | <md-gb-button href="https://buy.stripe.com/4gw2ar18ceaodOgbIL" color="filled" size="sm">Pay with Stripe</md-gb-button> | <PayPalButton planId="P-0RH58994T97127229L6P6PJI" product="Flarum SSO JWT Addon (yearly)" /> |
 
   </div>
 </div>
