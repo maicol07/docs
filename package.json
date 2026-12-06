@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@fontsource/anta": "^5.3.1",
