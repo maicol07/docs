@@ -37,6 +37,8 @@ img.right {
 }
 .paypal-button {
   min-width: 150px;
+  /* Match the iframe's light document, otherwise dark mode paints an opaque white backdrop behind it */
+  color-scheme: light;
 }
 .payment-dialog {
   max-width: min(32rem, 90vw);
