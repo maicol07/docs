@@ -6,11 +6,7 @@ tone: primary
 
 If you have any subscription active purchased from these docs, you can manage them here:
 
-<form action="https://lv.maicol07.it/stripe-portal.php" method="POST">
-  <label>
-    Subscription ID
-    <input type="text" name="sub_id" required aria-describedby="sub-id-help" />
-  </label>
-  <small id="sub-id-help">Your subscription ID you got when you subscribed</small>
-  <button type="submit">Manage billing</button>
+<form action="https://lv.maicol07.it/stripe-portal.php" method="POST" class="m3-billing-form">
+  <md-filled-text-field label="Subscription ID" name="sub_id" required supporting-text="Your subscription ID you got when you subscribed"></md-filled-text-field>
+  <md-gb-button type="submit" color="filled" size="md">Manage billing</md-gb-button>
 </form>
