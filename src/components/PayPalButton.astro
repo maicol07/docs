@@ -11,21 +11,12 @@ const { planId, product } = Astro.props;
 <div class="paypal-button" data-plan-id={planId} data-product={product}></div>
 
 <script>
+  import { loadScript } from '@paypal/paypal-js';
+
   // Public client ID (not a secret)
   const CLIENT_ID = 'AcAuyiGwc51zR5KhP99xpkwEu3DuCjQYNhOCKV7_yJTTqcJPOc1HzAL_QO69K_oGSt4C02xtbZLRNqxK';
   const INSTRUCTIONS =
     'Send an email to webmaster@maicol07.it including the transaction ID and your email address and wait for a maximum of 24 hrs to get instructions.';
-
-  interface PayPalButtons {
-    render(container: HTMLElement): Promise<void>;
-  }
-  interface PayPalNamespace {
-    Buttons(options: {
-      createSubscription: (data: unknown, actions: { subscription: { create(o: { plan_id: string }): Promise<string> } }) => Promise<string>;
-      onApprove: (data: { subscriptionID?: string }) => void;
-      onError: (err: unknown) => void;
-    }): PayPalButtons;
-  }
 
   function showResult(title: string, message: string): void {
     const dialog = document.createElement('dialog');
@@ -46,16 +37,6 @@ const { planId, product } = Astro.props;
   const failure = (): void =>
     showResult('Payment error!', 'There was an error on your payment, please try again or contact the developer.');
 
-  function loadSdk(): Promise<PayPalNamespace> {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&currency=EUR&vault=true&intent=subscription`;
-      script.onload = () => resolve((window as unknown as { paypal: PayPalNamespace }).paypal);
-      script.onerror = () => reject(new Error('PayPal SDK failed to load'));
-      document.head.append(script);
-    });
-  }
-
   // Stripe Payment Links redirect back with ?payment_success=true|false&period=...
   const params = new URLSearchParams(location.search);
   const period = params.get('period');
@@ -65,11 +46,13 @@ const { planId, product } = Astro.props;
     failure();
   }
 
-  const paypal = await loadSdk();
+  const paypal = await loadScript({ clientId: CLIENT_ID, currency: 'EUR', vault: true, intent: 'subscription' });
+  if (!paypal?.Buttons) throw new Error('PayPal SDK unavailable');
   for (const el of document.querySelectorAll<HTMLElement>('.paypal-button')) {
     const { planId, product } = el.dataset as { planId: string; product: string };
     await paypal
       .Buttons({
+        style: { layout: 'horizontal', shape: 'pill', label: 'subscribe', height: 40, tagline: false },
         createSubscription: (_data, actions) => actions.subscription.create({ plan_id: planId }),
         onApprove: (data) =>
           showResult(
