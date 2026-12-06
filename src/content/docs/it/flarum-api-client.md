@@ -20,7 +20,7 @@ composer require maicol07/flarum-api-client
 
 Altri metodi di installazione *possono* funzionare, ma non sono suggeriti e non saranno supportati!
 
-### :warning: Attenzione
+### ⚠️ Attenzione
 - **Se usi Laravel 6 o 7 non sarai in grado di eseguire i test di PHPUnit se non installi il 7**
 - **Laravel 6 e 7 saranno supportati fino a quando Laravel non li supporterà più con fix di sicurezza. [Politica di supporto di Laravel](https://laravel.com/docs/8.x/releases#support-policy)**
 

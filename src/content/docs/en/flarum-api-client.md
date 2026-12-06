@@ -24,7 +24,7 @@ composer require maicol07/flarum-api-client
 
 Other installation methods *may* be possible, but are not suggested and they won't be supported!
 
-### :warning: Warnings
+### ⚠️ Warnings
 #### Since 1.1.2
 - **Guzzle 6 will be supported during until its EOL. [Guzzle Version Guidance](https://github.com/guzzle/guzzle#version-guidance)** (support dropped from 1.3)
 #### Since 1.1.1
