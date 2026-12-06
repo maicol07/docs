@@ -8,3 +8,37 @@ img.right {
   margin-inline-start: 1rem;
 }
 
+/* Payments */
+.payment-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.payment-tables > * {
+  flex: 1 1 20rem;
+}
+.stripe-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  background: #635bff;
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.stripe-btn:hover {
+  background: #4b45c6;
+}
+.paypal-button {
+  min-width: 150px;
+}
+.payment-dialog {
+  max-width: min(32rem, 90vw);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+.payment-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
