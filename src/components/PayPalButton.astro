@@ -19,6 +19,7 @@ const { planId, product } = Astro.props;
   const CLIENT_ID = 'AcAuyiGwc51zR5KhP99xpkwEu3DuCjQYNhOCKV7_yJTTqcJPOc1HzAL_QO69K_oGSt4C02xtbZLRNqxK';
   const INSTRUCTIONS =
     'Send an email to webmaster@maicol07.it including the transaction ID and your email address and wait for a maximum of 24 hrs to get instructions.';
+  const VALID_PERIODS = new Set(['month', 'year']);
 
   function showResult(title: string, message: string): void {
     const dialog = document.createElement('md-dialog') as MdDialog;
@@ -43,30 +44,73 @@ const { planId, product } = Astro.props;
   const failure = (): void =>
     showResult('Payment error!', 'There was an error on your payment, please try again or contact the developer.');
 
-  // Stripe Payment Links redirect back with ?payment_success=true|false&period=...
-  const params = new URLSearchParams(location.search);
-  const period = params.get('period');
-  if (params.get('payment_success') === 'true') {
-    showResult('Success!', `You have successfully subscribed${period ? ` for 1 ${period}` : ''}. ${INSTRUCTIONS}`);
-  } else if (params.get('payment_success') === 'false') {
-    failure();
+  async function init(): Promise<void> {
+    // Stripe Payment Links redirect back with ?payment_success=true|false&period=month|year
+    const params = new URLSearchParams(location.search);
+    const status = params.get('payment_success');
+    const rawPeriod = params.get('period');
+    const period = rawPeriod && VALID_PERIODS.has(rawPeriod) ? rawPeriod : null;
+    if (status === 'true' || status === 'false') {
+      if (status === 'true') {
+        showResult('Success!', `You have successfully subscribed${period ? ` for 1 ${period}` : ''}. ${INSTRUCTIONS}`);
+      } else {
+        failure();
+      }
+      params.delete('payment_success');
+      params.delete('period');
+      const query = params.toString();
+      history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+    }
+
+    const containers = [...document.querySelectorAll<HTMLElement>('.paypal-button')];
+    if (containers.length === 0) return;
+
+    // Defer external SDK load until any PayPal button approaches the viewport.
+    await new Promise<void>((resolve) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          resolve();
+        },
+        { rootMargin: '200px' },
+      );
+      for (const el of containers) observer.observe(el);
+    });
+
+    try {
+      const paypal = await loadScript({ clientId: CLIENT_ID, currency: 'EUR', vault: true, intent: 'subscription' });
+      if (!paypal?.Buttons) throw new Error('PayPal SDK unavailable');
+      await Promise.all(
+        containers.map((el) => {
+          const { planId, product } = el.dataset as { planId: string; product: string };
+          return paypal
+            .Buttons!({
+              style: { layout: 'horizontal', shape: 'pill', label: 'subscribe', height: 40, tagline: false },
+              createSubscription: (_data, actions) => actions.subscription.create({ plan_id: planId }),
+              onApprove: async (data) => {
+                showResult(
+                  'Success!',
+                  `You have successfully subscribed to ${product}. Transaction ID: ${data.subscriptionID}. ${INSTRUCTIONS}`,
+                );
+              },
+              onError: failure,
+            })
+            .render(el);
+        }),
+      );
+    } catch {
+      for (const el of containers) {
+        if (el.childElementCount === 0) el.textContent = 'PayPal unavailable';
+      }
+    }
   }
 
-  const paypal = await loadScript({ clientId: CLIENT_ID, currency: 'EUR', vault: true, intent: 'subscription' });
-  if (!paypal?.Buttons) throw new Error('PayPal SDK unavailable');
-  for (const el of document.querySelectorAll<HTMLElement>('.paypal-button')) {
-    const { planId, product } = el.dataset as { planId: string; product: string };
-    await paypal
-      .Buttons({
-        style: { layout: 'horizontal', shape: 'pill', label: 'subscribe', height: 40, tagline: false },
-        createSubscription: (_data, actions) => actions.subscription.create({ plan_id: planId }),
-        onApprove: (data) =>
-          showResult(
-            'Success!',
-            `You have successfully subscribed to ${product}. Transaction ID: ${data.subscriptionID}. ${INSTRUCTIONS}`,
-          ),
-        onError: failure,
-      })
-      .render(el);
+  // Never load third-party PayPal SDK during Speculation Rules prerendering.
+  const doc = document as Document & { prerendering?: boolean };
+  if (doc.prerendering) {
+    document.addEventListener('prerenderingchange', () => void init(), { once: true });
+  } else {
+    void init();
   }
 </script>
