@@ -227,6 +227,17 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	.m3-site-title-sub {
 		display: none;
 	}
+	@media (max-width: 359.98px) {
+		/* Logo only; the wordmark stays as the link's accessible name. */
+		.m3-brand {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
 	.m3-logo {
 		width: 32px;
 		height: auto;
