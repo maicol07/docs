@@ -193,6 +193,28 @@
 			transform: scale(0.9);
 		}
 	}
+	/* Mobile drawer (sidebar popover): slides in from the start edge, quicker accelerated exit. */
+	@media (max-width: 49.99rem) {
+		.sidebar-pane {
+			translate: -100% 0;
+			transition:
+				translate 200ms var(--md-sys-motion-easing-emphasized-accelerate),
+				display 200ms allow-discrete,
+				overlay 200ms allow-discrete;
+		}
+		.sidebar-pane:popover-open {
+			translate: 0 0;
+			transition:
+				translate 400ms var(--md-sys-motion-easing-emphasized-decelerate),
+				display 400ms allow-discrete,
+				overlay 400ms allow-discrete;
+		}
+		@starting-style {
+			.sidebar-pane:popover-open {
+				translate: -100% 0;
+			}
+		}
+	}
 	.m3-menu-above,
 	m3-bottom-nav md-gb-menu {
 		/* Matches position-area: block-start span-inline-start (opens up, aligned to the opener's end). */
