@@ -139,9 +139,7 @@
 	[data-fab] {
 		animation: m3-pop 0.7s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 	}
-}
 
-@media (prefers-reduced-motion: no-preference) {
 	/* Connected button group: shape morphs on selection. */
 	.m3-button-group md-gb-button::part(btn) {
 		transition:
@@ -220,6 +218,9 @@
 		/* Matches position-area: block-start span-inline-start (opens up, aligned to the opener's end). */
 		transform-origin: bottom right;
 	}
+	m3-bottom-nav .m3-menu-above-start {
+		transform-origin: bottom left;
+	}
 
 	/* Theme switch: the new theme is revealed by a circle clip (see ThemeSelect), no cross-fade. */
 	.m3-theme-transition::view-transition-old(root),
@@ -227,10 +228,8 @@
 		animation: none;
 		mix-blend-mode: normal;
 	}
-}
 
-/* Cross-document view transitions between pages (Speculation Rules prerender them in Head.astro). */
-@media (prefers-reduced-motion: no-preference) {
+	/* Cross-document view transitions between pages (Speculation Rules prerender them in Head.astro). */
 	@view-transition {
 		navigation: auto;
 	}

@@ -21,17 +21,40 @@ const label = Astro.locals.t('search.label');
 		connectedCallback(): void {
 			const open = (): void => this.querySelector<HTMLButtonElement>('button[data-open-modal]')?.click();
 			this.querySelector('md-gb-icon-button')?.addEventListener('click', open);
+
 			// The header field is a real input: whatever is typed moves into Pagefind's dialog input.
-			const field = this.querySelector<HTMLElement & { value: string }>('md-outlined-text-field');
-			field?.addEventListener('input', () => {
+			const field = this.querySelector<HTMLElement & { value: string; suffixText: string }>('md-outlined-text-field');
+			if (!field) return;
+			if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+				field.suffixText = '⌘ K';
+			}
+
+			const forward = (input: HTMLInputElement, query: string): void => {
+				input.value = query;
+				input.dispatchEvent(new Event('input', { bubbles: true }));
+				input.focus();
+			};
+
+			field.addEventListener('input', () => {
 				const query = field.value;
 				field.value = '';
 				open();
 				const input = this.querySelector<HTMLInputElement>('#starlight__search input');
-				if (!input) return;
-				input.value = query;
-				input.dispatchEvent(new Event('input', { bubbles: true }));
-				input.focus();
+				if (input) {
+					forward(input, query);
+					return;
+				}
+				// Pagefind mounts asynchronously in requestIdleCallback: forward once its input appears.
+				const host = this.querySelector('#starlight__search');
+				if (!host) return;
+				const observer = new MutationObserver(() => {
+					const mounted = host.querySelector<HTMLInputElement>('input');
+					if (!mounted) return;
+					observer.disconnect();
+					forward(mounted, query);
+				});
+				observer.observe(host, { childList: true, subtree: true });
+				setTimeout(() => observer.disconnect(), 5000);
 			});
 		}
 	}

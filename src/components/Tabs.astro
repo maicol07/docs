@@ -24,19 +24,25 @@ const { labels, label } = Astro.props;
 <script>
 	import { singleSelect, withViewTransition } from '../scripts/motion';
 
+	let tabsCount = 0;
+
 	class M3Tabs extends HTMLElement {
 		connectedCallback(): void {
-			const group = this.querySelector<HTMLElement>('.m3-button-group')!;
+			const group = this.querySelector<HTMLElement>('.m3-button-group');
+			if (!group) return;
 			const buttons = [...group.querySelectorAll<HTMLElement>('md-gb-button')];
-			const panels = [...this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]')];
-			const prefix = `m3-tabs-${crypto.randomUUID().slice(0, 8)}`;
+			const panels = [...this.querySelectorAll<HTMLElement>(':scope > .m3-tab-panel')];
+			const prefix = `m3-tabs-${++tabsCount}`;
 			panels.forEach((panel, index) => {
+				const button = buttons[index];
+				if (!button) return;
 				panel.id = `${prefix}-panel-${index}`;
-				buttons[index].id = `${prefix}-tab-${index}`;
-				buttons[index].setAttribute('aria-controls', panel.id);
-				panel.setAttribute('aria-labelledby', buttons[index].id);
+				button.id = `${prefix}-tab-${index}`;
+				button.setAttribute('aria-controls', panel.id);
+				panel.setAttribute('aria-labelledby', button.id);
 				panel.hidden = index !== 0;
 			});
+			this.dataset.ready = '';
 			singleSelect(group, (button) => {
 				const active = buttons.indexOf(button);
 				withViewTransition(() => panels.forEach((panel, index) => (panel.hidden = index !== active)));

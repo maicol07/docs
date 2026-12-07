@@ -27,7 +27,7 @@ const options = [
 	const STORAGE_KEY = 'starlight-theme';
 	const systemLight = matchMedia('(prefers-color-scheme: light)');
 
-	const storedPref = (): Pref => {
+	const readStoredPref = (): Pref => {
 		try {
 			const value = localStorage.getItem(STORAGE_KEY);
 			return value === 'light' || value === 'dark' ? value : 'auto';
@@ -35,28 +35,30 @@ const options = [
 			return 'auto';
 		}
 	};
+	let currentPref: Pref = readStoredPref();
 	const resolve = (pref: Pref): 'light' | 'dark' => (pref === 'auto' ? (systemLight.matches ? 'light' : 'dark') : pref);
 
 	systemLight.addEventListener('change', () => {
-		if (storedPref() === 'auto') document.documentElement.dataset.theme = resolve('auto');
+		if (currentPref === 'auto') document.documentElement.dataset.theme = resolve('auto');
 	});
 
 	class M3ThemeToggle extends HTMLElement {
 		connectedCallback(): void {
-			const button = this.querySelector<HTMLElement>('md-gb-icon-button')!;
-			const menu = this.querySelector<HTMLElement>('md-gb-menu')!;
+			const button = this.querySelector<HTMLElement>('md-gb-icon-button');
+			const menu = this.querySelector<HTMLElement>('md-gb-menu');
+			if (!button || !menu) return;
 			bindMenu(menu, button);
-			this.show(storedPref());
+			this.show(currentPref);
 
 			menu.addEventListener('click', (event) => {
 				const pref = (event.target as Element).closest<HTMLElement>('[data-theme-value]')?.dataset.themeValue as Pref | undefined;
 				if (!pref) return;
-				menu.hidePopover();
+				currentPref = pref;
 				this.show(pref);
 				try {
 					localStorage.setItem(STORAGE_KEY, pref === 'auto' ? '' : pref);
 				} catch {
-					// Storage blocked: the choice still applies for this page view.
+					// Storage blocked: currentPref keeps the choice for this page view.
 				}
 				const next = resolve(pref);
 				const root = document.documentElement;
@@ -66,17 +68,21 @@ const options = [
 					root.dataset.theme = next;
 				});
 				// Circular reveal growing from the toggle.
-				transition?.ready.then(() => {
-					const { left, top, width, height } = button.getBoundingClientRect();
-					const x = left + width / 2;
-					const y = top + height / 2;
-					const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-					root.animate(
-						{ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-						{ duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
-					);
-				});
-				(transition?.finished ?? Promise.resolve()).finally(() => root.classList.remove('m3-theme-transition'));
+				transition?.ready
+					.then(() => {
+						const { left, top, width, height } = button.getBoundingClientRect();
+						const x = left + width / 2;
+						const y = top + height / 2;
+						const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+						root.animate(
+							{ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+							{ duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
+						);
+					})
+					.catch(() => {});
+				(transition?.finished ?? Promise.resolve())
+					.catch(() => {})
+					.finally(() => root.classList.remove('m3-theme-transition'));
 			});
 		}
 

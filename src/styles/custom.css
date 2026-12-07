@@ -28,7 +28,7 @@ img.right {
   color-scheme: light;
 }
 
-/* ---------- Legal pages (sections wrapped by src/rehype-legal-sections.mjs) ---------- */
+/* ---------- Legal pages (sections wrapped by src/legal-sections.mjs) ---------- */
 .m3-legal-docs {
 	display: flex;
 	flex-wrap: wrap;

@@ -67,16 +67,31 @@
 
 body {
 	background: var(--md-sys-color-surface);
-	font-variation-settings: 'opsz' 16;
 }
 code,
 kbd,
 pre {
 	font-family: var(--sl-font-mono);
 }
-:is(md-gb-button, md-gb-icon-button, md-gb-fab, md-gb-card, md-outlined-text-field, md-navigation-bar, md-chip-set, md-gb-menu):not(:defined) {
-	/* Material elements render their light-DOM text until upgraded; avoid a flash of unstyled controls. */
-	visibility: hidden;
+@media (scripting: enabled) {
+	:is(
+		md-gb-button,
+		md-gb-icon-button,
+		md-gb-fab,
+		md-gb-card,
+		md-outlined-text-field,
+		md-filled-text-field,
+		md-navigation-bar,
+		md-chip-set,
+		md-gb-menu
+	):not(:defined) {
+		/* Material elements render their light-DOM text until upgraded; avoid a flash of unstyled controls. */
+		visibility: hidden;
+	}
+	/* Avoid flashing stacked tab panels before M3Tabs initializes. */
+	m3-tabs:not([data-ready]) > .m3-tab-panel:not(:first-of-type) {
+		display: none;
+	}
 }
 
 /* Visibility helpers matching Starlight's 50rem breakpoint. */
@@ -194,12 +209,6 @@ m3-search > site-search > button[data-open-modal] {
 	--md-outlined-text-field-bottom-space: 0.875rem;
 	cursor: pointer;
 }
-.m3-search-field kbd {
-	font: var(--md-sys-typescale-label-md);
-	padding: 0.25rem 0.5rem;
-	border-radius: var(--md-sys-shape-corner-sm);
-	background: var(--md-sys-color-surface-container-high);
-}
 .m3-header-actions {
 	display: flex;
 	align-items: center;
@@ -267,6 +276,10 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	overscroll-behavior: contain;
 }
 @media (max-width: 49.99rem) {
+	.sidebar-pane {
+		/* Keep the 80px bottom navigation bar uncovered so its Docs tab can also close the drawer. */
+		inset-block-end: 80px;
+	}
 	/* Starlight ships this scroll lock in its MobileMenuToggle, which we override. */
 	body:has(#starlight__sidebar:popover-open) {
 		overflow: hidden;
@@ -951,6 +964,9 @@ md-gb-menu {
 .m3-menu-above,
 m3-bottom-nav md-gb-menu {
 	position-area: block-start span-inline-start;
+}
+m3-bottom-nav .m3-menu-above-start {
+	position-area: block-start span-inline-end;
 }
 md-gb-menu-item[aria-current] {
 	font-weight: 700;

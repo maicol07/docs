@@ -24,23 +24,57 @@ const links = tocLinks(Astro.locals.starlightRoute);
 <script>
 	/** Scroll spy: marks the link of the last heading scrolled past. */
 	class M3Toc extends HTMLElement {
+		private cleanup?: () => void;
+
 		connectedCallback(): void {
-			const links = [...this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-			const headings = links
-				.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-				.filter((heading): heading is HTMLElement => heading !== null);
+			const entries = [...this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+				.map((link) => {
+					const id = decodeURIComponent(link.hash.slice(1));
+					const heading = document.getElementById(id);
+					return heading ? { link, id, heading } : null;
+				})
+				.filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
+			if (entries.length === 0) return;
+
+			let offset = 0;
+			const measureOffset = (): void => {
+				const parsed = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+				offset = (Number.isFinite(parsed) ? parsed : 0) + 1;
+			};
+
+			let raf = 0;
 			const update = (): void => {
-				// Anchor jumps land headings at the scroll padding (it depends on the nav height): count those as passed.
-				const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
-				const current = headings.findLast((heading) => heading.getBoundingClientRect().top < offset) ?? headings[0];
-				for (const link of links) {
-					const active = link.hash === `#${current?.id}`;
+				raf = 0;
+				const current = entries.findLast(({ heading }) => heading.getBoundingClientRect().top < offset) ?? entries[0];
+				for (const { link, id } of entries) {
+					const active = id === current.id;
 					link.classList.toggle('checked', active);
-					link.toggleAttribute('aria-current', active);
+					if (active) link.setAttribute('aria-current', 'location');
+					else link.removeAttribute('aria-current');
 				}
 			};
-			addEventListener('scroll', update, { passive: true });
+			const onScroll = (): void => {
+				if (!raf) raf = requestAnimationFrame(update);
+			};
+			const onResize = (): void => {
+				measureOffset();
+				onScroll();
+			};
+
+			measureOffset();
 			update();
+			addEventListener('scroll', onScroll, { passive: true });
+			addEventListener('resize', onResize, { passive: true });
+			this.cleanup = () => {
+				removeEventListener('scroll', onScroll);
+				removeEventListener('resize', onResize);
+				if (raf) cancelAnimationFrame(raf);
+			};
+		}
+
+		disconnectedCallback(): void {
+			this.cleanup?.();
 		}
 	}
 	customElements.define('m3-toc', M3Toc);
