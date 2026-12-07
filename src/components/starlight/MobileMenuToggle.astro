@@ -12,8 +12,17 @@ import { Icon } from '@astrojs/starlight/components';
 <script>
 	class M3MenuToggle extends HTMLElement {
 		connectedCallback(): void {
-			this.querySelector('md-gb-icon-button')?.addEventListener('click', () => {
-				document.getElementById('starlight__sidebar')?.togglePopover();
+			const button = this.querySelector('md-gb-icon-button')!;
+			const sidebar = document.getElementById('starlight__sidebar')!;
+			// The press light-dismisses the open drawer before `click`, so toggling would reopen it.
+			let wasOpen = false;
+			button.addEventListener('pointerdown', () => {
+				wasOpen = sidebar.matches(':popover-open');
+			});
+			button.addEventListener('click', () => {
+				if (wasOpen || sidebar.matches(':popover-open')) sidebar.hidePopover();
+				else sidebar.showPopover();
+				wasOpen = false;
 			});
 		}
 	}
