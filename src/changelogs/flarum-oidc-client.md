@@ -1,5 +1,5 @@
 # Changelog
-Major changes are marked with :exclamation:
+Major changes are marked with ❗
 
 ## 3.1 (2023-06-30)
 - fix: Avatar uploading from user profile isn't disabled when syncing avatars
@@ -8,11 +8,11 @@ Major changes are marked with :exclamation:
 ### ✨ Features
 - `b0dcf6c` ✨ Disable logout switch if SSO mode isn't enabled
 - `8760f75` ✨ Added `email_verified` claim skip verification
-- `f48608d` ✨ :exclamation: Added new SettingsPage
-- `2591623` ✨ ⬆️ :exclamation: Upgraded to OIDC client v3
+- `f48608d` ✨ ❗ Added new SettingsPage
+- `2591623` ✨ ⬆️ ❗ Upgraded to OIDC client v3
 	Highlights:
-   - :exclamation: Replaced lcobucci/jwt with web-token/jwt-* (JWKS support!)
-   - :exclamation: Enhanced autodiscovery and JWT validation (should be more resilient now)
+   - ❗ Replaced lcobucci/jwt with web-token/jwt-* (JWKS support!)
+   - ❗ Enhanced autodiscovery and JWT validation (should be more resilient now)
    - PHP mbstring extension is required for JWT operations
 	- PHP 8.1 enums are used for some configuration properties
 

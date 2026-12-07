@@ -68,7 +68,7 @@ $user_alias = $flarum->user(); // $user_alias contains the same object stored in
 $flarum_user->attributes->email = 'user@example.com';
 $flarum_user->attributes->password = 'userpassword';
 ```
-You can check other attributes in the [API Docs](http://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User/Attributes.html) or via your IDE autocompletion. Note that extensions may add other attributes that are not listed natively.
+You can check other attributes in the [API Docs](https://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User/Attributes.html) or via your IDE autocompletion. Note that extensions may add other attributes that are not listed natively.
 
 4. If you want to use an addon, such as the Groups one, let's add it to the Flarum object and setup some groups for the user:
 ```php
@@ -80,7 +80,7 @@ $flarum_user->relationships->groups = ['group1', 'group2']
 ```
 Like the attributes, there can be other relationships (that do not require an addon)
 
-5. Do your action (login, logout or delete). There is a method in this lib for any of these actions. (Check the User methods in the [api docs](http://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User.html) (check the Traits for additional methods you can use))
+5. Do your action (login, logout or delete). There is a method in this lib for any of these actions. (Check the User methods in the [api docs](https://flarum-sso-php.api.docs.maicol07.it/Maicol07/SSO/User.html) (check the Traits for additional methods you can use))
 ```php
 $flarum_user->login();
 ```
@@ -88,7 +88,7 @@ $flarum_user->login();
 ## Options
 Here are explained the options of the plugin.
 - **`url` - Flarum URL**: This is the URL of your Flarum public folder (the URL where you can see your Flarum)
-- **`root_domain` - Root domain**: The domain of the root website (the SSO one, see [here]() for exceptions)
+- **`root_domain` - Root domain**: The domain of the root website (the SSO one, see [here](#sso-and-flarum-on-subdomains) for exceptions)
 - **`api_key` - API Key**: The API key you have added in [pre-installation steps](#pre-installation).
 - **`password_token` - Password Token**: Just a random string to encrypt Flarum passwords (you can use [this tool](https://passgen.co/?pw=32&sy=0) to generate one)
 - **`remember` - Remember user**: Optional. This is set by default to `false`. It indicates if the token must be remembered across sessions or not (session periods are decided by Flarum. Currently they are 5 years with remembered session, else 1 hour renewable each time the user visits Flarum).

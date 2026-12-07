@@ -74,7 +74,7 @@ $api = new Client('http://example.com', ['token' => '<insert-master-token>; user
 
 ### Link
 - [Github](https://github.com/maicol07/flarum-api-client)
-- [Packagist](http://packagist.com/packages/maicol07/flarum-api-client)
+- [Packagist](https://packagist.org/packages/maicol07/flarum-api-client)
 - [Problemi](https://bugs.maicol07.it/projects/74d531ee-75e4-463f-9cfd-e81a152dbc92)
 
 ### Crediti

@@ -16,12 +16,16 @@ Preamble
 ## 3.1 (2023-06-30)
 - fix: avatar
 
+~~~md
+## Not a release
+~~~
+
 ## 1.0 - Unpublished
 `);
 
 assert.deepEqual(releases, [
 	{ version: '2.0.1', date: 'October 10, 2026', body: '### 🐛 Bug Fixes\n- fix' },
-	{ version: '3.1', date: '2023-06-30', body: '- fix: avatar' },
+	{ version: '3.1', date: '2023-06-30', body: '- fix: avatar\n\n~~~md\n## Not a release\n~~~' },
 	{ version: '1.0 - Unpublished', date: null, body: '' },
 ]);
 console.log('parseChangelog ok');
