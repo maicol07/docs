@@ -212,10 +212,20 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 @media (max-width: 49.99rem) {
 	.page > .header {
-		padding-inline: 4rem 0.5rem;
+		padding-inline: 1rem 0.5rem;
+	}
+	/* Room for the fixed menu toggle, only rendered with a sidebar. */
+	:root[data-has-sidebar] .page > .header {
+		padding-inline-start: 4rem;
 	}
 	.m3-site-title {
-		font-size: 1.25rem;
+		font-size: 1rem;
+		/* Let the title give way so the header actions stay on screen. */
+		min-width: 0;
+		overflow: hidden;
+	}
+	.m3-site-title-sub {
+		display: none;
 	}
 	.m3-logo {
 		width: 32px;
