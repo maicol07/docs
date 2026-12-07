@@ -720,6 +720,7 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 .m3-site-footer div {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 1rem;
 }
 .m3-site-footer a {
