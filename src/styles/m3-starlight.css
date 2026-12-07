@@ -243,6 +243,13 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 }
 .sidebar-pane {
 	border-inline-end: 0;
+	overscroll-behavior: contain;
+}
+@media (max-width: 49.99rem) {
+	/* Starlight ships this scroll lock in its MobileMenuToggle, which we override. */
+	body:has(#starlight__sidebar:popover-open) {
+		overflow: hidden;
+	}
 }
 .sidebar-content {
 	padding: 0.5rem 0.75rem 1.5rem 1.5rem;
