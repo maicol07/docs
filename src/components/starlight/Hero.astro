@@ -7,7 +7,7 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
 
 <section class="m3-home-hero" data-rise>
 	<div class="m3-home-hero-copy">
-		<span class="m3-label-badge">Documentation</span>
+		<span class="m3-label-badge">{Astro.locals.t('hero.badge')}</span>
 		<h1 id="_top" set:html={title} />
 		{tagline && <p set:html={tagline} />}
 		<div class="m3-home-hero-actions">
@@ -15,7 +15,7 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
 				actions.map(({ text, link, variant, icon }) => (
 					<md-gb-button href={link} color={variant === 'primary' ? 'filled' : 'outlined'} size="md">
 						{text}
-						{icon && 'name' in icon && <Icon name={icon.name} />}
+						{icon && 'name' in icon && icon.name && <Icon name={icon.name} />}
 					</md-gb-button>
 				))
 			}

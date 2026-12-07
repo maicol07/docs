@@ -9,7 +9,7 @@ const label = Astro.locals.t('tableOfContents.onThisPage');
 {
 	links.length > 0 && (
 		<m3-mobile-toc class="m3-mobile-toc print:hidden">
-			<md-gb-fab color="primary-container" aria-label={label} aria-haspopup="menu" data-fab>
+			<md-gb-fab color="primary-container" data-fab>
 				<Icon name="list-format" />
 				<span>{label}</span>
 			</md-gb-fab>

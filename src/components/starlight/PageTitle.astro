@@ -3,6 +3,7 @@ import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 
 const { entry, sidebar, siteTitleHref } = Astro.locals.starlightRoute;
 const { title, description, badge, tone, logo, packagist } = entry.data;
+const t = Astro.locals.t;
 
 /** poser.pugx.org shield path → alt text key. */
 const PACKAGIST_SHIELDS = [
@@ -18,8 +19,11 @@ interface Crumb {
 	href: string;
 }
 
-const firstHref = (entries: Entries): string =>
-	entries[0].type === 'link' ? entries[0].href : firstHref(entries[0].entries);
+const firstHref = (entries: Entries): string => {
+	const first = entries[0];
+	if (!first) return siteTitleHref;
+	return first.type === 'link' ? first.href : firstHref(first.entries);
+};
 
 /** Sidebar groups containing the current page, outermost first, each linking to its first page. */
 function groupTrail(entries: Entries): Crumb[] | null {
@@ -48,12 +52,12 @@ function siblingLinks(entries: Entries): Extract<Entries[number], { type: 'link'
 const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) : [];
 ---
 
-<nav class="m3-breadcrumb m3-desktop-only" aria-label="Breadcrumb">
-	<a href={siteTitleHref}>Docs</a>
+<nav class="m3-breadcrumb m3-desktop-only" aria-label={t('nav.breadcrumb')}>
+	<a href={siteTitleHref}>{t('nav.docs')}</a>
 	{trail.map(({ label, href }) => (<><span aria-hidden="true">/</span><a href={href}>{label}</a></>))}
 	<span aria-hidden="true">/</span><span aria-current="page">{title}</span>
 </nav>
-<md-chip-set class="m3-breadcrumb-chips m3-mobile-only" aria-label="Breadcrumb">
+<md-chip-set class="m3-breadcrumb-chips m3-mobile-only" aria-label={t('nav.breadcrumb')}>
 	{trail.map(({ label, href }) => <md-assist-chip label={label} href={href}></md-assist-chip>)}
 </md-chip-set>
 
@@ -72,7 +76,7 @@ const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) :
 		{packagist && (
 			<a class="m3-hero-shields" href={`https://packagist.org/packages/${packagist}`}>
 				{PACKAGIST_SHIELDS.map(([path, key]) => (
-					<img src={`https://poser.pugx.org/${packagist}/${path}`} alt={Astro.locals.t(key)} height="20" />
+					<img src={`https://poser.pugx.org/${packagist}/${path}`} alt={t(key)} height="20" />
 				))}
 			</a>
 		)}
@@ -87,3 +91,8 @@ const legalDocs = entry.id.includes('/legal/') ? (siblingLinks(sidebar) ?? []) :
 		)}
 	</div>
 </section>
+
+<script>
+	import '@material/web/chips/chip-set.js';
+	import '@material/web/chips/assist-chip.js';
+</script>

@@ -5,6 +5,8 @@ import LocaleMenu from '../LocaleMenu.astro';
 import Pagination from './Pagination.astro';
 
 const { editUrl, lastUpdated, entry, lang, locale = 'en' } = Astro.locals.starlightRoute;
+const { topics } = Astro.locals.starlightSidebarTopics;
+const t = Astro.locals.t;
 const isHome = entry.data.template === 'splash';
 ---
 
@@ -16,14 +18,14 @@ const isHome = entry.data.template === 'splash';
 				<div class="m3-footer-meta">
 					{lastUpdated && (
 						<span>
-							{Astro.locals.t('page.lastUpdated')}{' '}
+							{t('page.lastUpdated')}{' '}
 							<time datetime={lastUpdated.toISOString()}>{lastUpdated.toLocaleDateString(lang, { dateStyle: 'medium' })}</time>
 						</span>
 					)}
 					{editUrl && (
 						<md-gb-button href={editUrl.href} color="text" size="sm">
 							<Icon name="pencil" />
-							{Astro.locals.t('page.editLink')}
+							{t('page.editLink')}
 						</md-gb-button>
 					)}
 				</div>
@@ -35,45 +37,61 @@ const isHome = entry.data.template === 'splash';
 		<div>
 			<a href="https://maicol07.it">maicol07.it</a>
 			<a href="https://github.com/maicol07">GitHub</a>
-			<a href={docPath(locale, 'legal/terms')}>Terms</a>
-			<a href={docPath(locale, 'legal/privacy-cookie')}>Privacy</a>
-			<a href={docPath(locale, 'legal/billing')}>Billing</a>
+			<a href={docPath(locale, 'legal/terms')}>{t('footer.terms')}</a>
+			<a href={docPath(locale, 'legal/privacy-cookie')}>{t('footer.privacy')}</a>
+			<a href={docPath(locale, 'legal/billing')}>{t('footer.billing')}</a>
 		</div>
 	</div>
 </footer>
 
 <m3-bottom-nav class="m3-mobile-only print:hidden">
 	<md-navigation-bar active-index={isHome ? 1 : 0}>
-		<md-navigation-tab label="Docs" data-action="docs">
+		<md-navigation-tab label={t('nav.docs')} data-action="docs">
 			<Icon name="document" slot="active-icon" />
 			<Icon name="document" slot="inactive-icon" />
 		</md-navigation-tab>
-		<md-navigation-tab label="Projects" data-action="projects" data-href={`/${locale}/#projects`}>
+		<md-navigation-tab label={t('nav.projects')} data-action="projects" data-href={`/${locale}/#projects`}>
 			<Icon name="puzzle" slot="active-icon" />
 			<Icon name="puzzle" slot="inactive-icon" />
 		</md-navigation-tab>
-		<md-navigation-tab label="Language" data-action="language">
+		<md-navigation-tab label={t('nav.language')} data-action="language">
 			<Icon name="translate" slot="active-icon" />
 			<Icon name="translate" slot="inactive-icon" />
 		</md-navigation-tab>
 	</md-navigation-bar>
+	{
+		isHome && (
+			<md-gb-menu id="m3-bottom-docs-menu" class="m3-menu-above-start" popover>
+				{topics.map((topic) => (
+					<md-gb-menu-item data-href={topic.link}>
+						{topic.label}
+					</md-gb-menu-item>
+				))}
+			</md-gb-menu>
+		)
+	}
 	<LocaleMenu id="m3-bottom-lang-menu" />
 </m3-bottom-nav>
 
 <script>
-	import { bindMenu } from '../../scripts/material';
+	import { bindMenu, bindPopoverToggle } from '../../scripts/material';
 
 	class M3BottomNav extends HTMLElement {
 		connectedCallback(): void {
-			const languageTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="language"]')!;
-			bindMenu(this.querySelector<HTMLElement>('md-gb-menu')!, languageTab);
-			for (const tab of this.querySelectorAll<HTMLElement>('md-navigation-tab')) {
-				tab.addEventListener('click', () => {
-					const { action, href } = tab.dataset;
-					if (action === 'docs') document.getElementById('starlight__sidebar')?.togglePopover();
-					else if (action === 'projects' && href) location.assign(href);
-				});
-			}
+			const languageTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="language"]');
+			const languageMenu = this.querySelector<HTMLElement>('#m3-bottom-lang-menu');
+			if (languageTab && languageMenu) bindMenu(languageMenu, languageTab);
+
+			const docsTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="docs"]');
+			const docsMenu = this.querySelector<HTMLElement>('#m3-bottom-docs-menu');
+			const sidebar = document.getElementById('starlight__sidebar');
+			if (docsTab && docsMenu) bindMenu(docsMenu, docsTab);
+			else if (docsTab && sidebar) bindPopoverToggle(sidebar, docsTab);
+
+			const projectsTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="projects"]');
+			projectsTab?.addEventListener('click', () => {
+				if (projectsTab.dataset.href) location.assign(projectsTab.dataset.href);
+			});
 		}
 	}
 	customElements.define('m3-bottom-nav', M3BottomNav);

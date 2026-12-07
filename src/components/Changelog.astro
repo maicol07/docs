@@ -23,7 +23,7 @@ const older = rendered.length - VISIBLE;
 			<details class="m3-release" open={index === 0} hidden={index >= VISIBLE}>
 				<summary>
 					<span class="m3-release-version">{release.data.version}</span>
-					{index === 0 && <span class="m3-label-badge">Latest</span>}
+					{index === 0 && <span class="m3-label-badge">{Astro.locals.t('changelog.latest')}</span>}
 					{release.data.date && <span class="m3-release-date">{release.data.date}</span>}
 					<Icon name="down-caret" class="m3-release-caret" />
 				</summary>
@@ -36,7 +36,7 @@ const older = rendered.length - VISIBLE;
 	{
 		older > 0 && (
 			<md-gb-button color="tonal" size="sm" class="m3-changelog-more">
-				Show {older} older versions
+				{Astro.locals.t('changelog.showOlder', { count: older })}
 			</md-gb-button>
 		)
 	}

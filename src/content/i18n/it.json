@@ -3,5 +3,21 @@
 	"packagist.stable": "Ultima versione stabile",
 	"packagist.downloads": "Download totali",
 	"packagist.unstable": "Ultima versione instabile",
-	"packagist.license": "Licenza"
+	"packagist.license": "Licenza",
+	"hero.badge": "Documentazione",
+	"nav.sections": "Sezioni",
+	"nav.breadcrumb": "Percorso",
+	"nav.docs": "Docs",
+	"nav.projects": "Progetti",
+	"nav.language": "Lingua",
+	"projects.heading": "Progetti",
+	"projects.filterLabel": "Filtra",
+	"projects.filterAll": "Tutti",
+	"projects.readDocs": "Leggi la documentazione",
+	"projects.morePages": "Altre pagine",
+	"footer.terms": "Termini",
+	"footer.privacy": "Privacy",
+	"footer.billing": "Fatturazione",
+	"changelog.latest": "Ultima",
+	"changelog.showOlder": "Mostra altre {{count}} versioni"
 }

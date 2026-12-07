@@ -7,7 +7,7 @@ interface Props {
 const { topics } = Astro.locals.starlightSidebarTopics;
 ---
 
-<nav class:list={['m3-topics', Astro.props.class]} aria-label="Sections">
+<nav class:list={['m3-topics', Astro.props.class]} aria-label={Astro.locals.t('nav.sections')}>
 	{
 		topics.map((topic) => (
 			<a href={topic.link} class:list={['m3-topic ripple focus-ring-inner', { checked: topic.isCurrent }]} aria-current={topic.isCurrent ? 'page' : undefined}>
