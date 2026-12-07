@@ -6,6 +6,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
+import { SIDEBAR_TOPICS } from './src/topics.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
 import { legalSections } from './src/legal-sections.mjs';
 import { m3CopyButton } from './src/ec-copy-button.mjs';
@@ -13,6 +14,7 @@ import { m3CopyButton } from './src/ec-copy-button.mjs';
 /** Old unprefixed English paths (pre-`/en/` builds) → their `/en/` equivalents. */
 const legacyRedirects = Object.fromEntries(
 	readdirSync('./src/content/docs/en', { recursive: true, encoding: 'utf8' })
+		.map((file) => file.replaceAll('\\', '/'))
 		.filter((file) => /\.mdx?$/.test(file))
 		.map((file) => file.replace(/\.mdx?$/, '').replace(/(^|\/)index$/, ''))
 		.map((slug) => [`/${slug}`, `/en/${slug}`]),
@@ -55,7 +57,7 @@ export default defineConfig({
 				plugins: [m3CopyButton],
 			},
 			customCss: [
-				'@fontsource-variable/google-sans-flex/full.css',
+				'@fontsource-variable/google-sans-flex/wdth.css',
 				'@fontsource/roboto-mono/400.css',
 				'@fontsource/anta/400.css',
 				'@material/web/labs/gb/styles/m3.css',
@@ -92,50 +94,7 @@ export default defineConfig({
 					exclude: ['#changelog'],
 				}),
 				starlightSidebarTopics(
-					[
-						{
-							label: 'Flarum SSO',
-							link: 'flarum-sso/ext/',
-							icon: 'puzzle',
-							items: [
-								{ label: 'Extension', translations: { it: 'Estensione' }, slug: 'flarum-sso/ext' },
-								{
-									label: 'PHP Plugin',
-									translations: { it: 'Plugin PHP' },
-									items: [
-										{ label: 'Overview', translations: { it: 'Panoramica' }, slug: 'flarum-sso/plugins/php' },
-										{ label: 'Premium addon install', translations: { it: 'Installazione addon Premium' }, slug: 'flarum-sso/plugins/php/addons-install' },
-										{ label: 'Upgrade notes', translations: { it: 'Note di aggiornamento' }, slug: 'flarum-sso/plugins/php/upgrade' },
-									],
-								},
-								{ label: 'WordPress Plugin', translations: { it: 'Plugin WordPress' }, slug: 'flarum-sso/plugins/wordpress' },
-							],
-						},
-						{ label: 'Flarum OIDC', link: 'flarum-oidc-client/', icon: 'padlock', items: ['flarum-oidc-client'] },
-						{ label: 'Flarum API Client', link: 'flarum-api-client/', icon: 'seti:php', items: ['flarum-api-client'] },
-						{
-							label: 'Modpack Sphaxifier',
-							link: 'modpack-sphaxifier/',
-							icon: 'random',
-							badge: { text: { en: 'Archived', it: 'Archiviato' } },
-							items: ['modpack-sphaxifier'],
-						},
-						{
-							label: 'Account',
-							link: 'account/',
-							icon: 'setting',
-							items: [{ label: 'Overview', translations: { it: 'Panoramica' }, slug: 'account' }, 'account/login-signup'],
-						},
-						{
-							label: 'Info',
-							link: 'legal/terms/',
-							icon: 'information',
-							items: [
-								{ label: 'Legal', translations: { it: 'Note legali' }, items: [{ autogenerate: { directory: 'legal' } }] },
-								'translators',
-							],
-						},
-					],
+					SIDEBAR_TOPICS,
 					// The home page is a splash page without a topic.
 					{ exclude: ['/en', '/it'] },
 				),

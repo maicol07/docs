@@ -1,38 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import { Icon } from '@astrojs/starlight/components';
-import type { StarlightIcon } from '@astrojs/starlight/types';
 import { docPath } from '../locales.mjs';
-
-type Filter = 'flarum' | 'minecraft';
-interface Project {
-	/** Docs slug whose title/description/badge feed the card. */
-	slug: string;
-	filter: Filter;
-	icon: StarlightIcon;
-	links: [label: string, slug: string][];
-}
-
-const PROJECTS: Project[] = [
-	{
-		slug: 'flarum-sso/ext',
-		filter: 'flarum',
-		icon: 'puzzle',
-		links: [
-			['Extension', 'flarum-sso/ext'],
-			['PHP plugin', 'flarum-sso/plugins/php'],
-			['WordPress plugin', 'flarum-sso/plugins/wordpress'],
-			['Premium addon', 'flarum-sso/plugins/php/addons-install'],
-			['Upgrade notes', 'flarum-sso/plugins/php/upgrade'],
-		],
-	},
-	{ slug: 'flarum-oidc-client', filter: 'flarum', icon: 'padlock', links: [['Read the docs', 'flarum-oidc-client']] },
-	{ slug: 'flarum-api-client', filter: 'flarum', icon: 'seti:php', links: [['Read the docs', 'flarum-api-client']] },
-	{ slug: 'modpack-sphaxifier', filter: 'minecraft', icon: 'random', links: [['Read the docs', 'modpack-sphaxifier']] },
-];
-const FILTERS: [Filter | 'all', string][] = [['all', 'All'], ['flarum', 'Flarum'], ['minecraft', 'Minecraft']];
+import { TOPICS, topicLinks } from '../topics.mjs';
 
 const { locale = 'en' } = Astro.locals.starlightRoute;
+const t = Astro.locals.t;
 
 /** Docs pages for this locale, falling back to English for untranslated slugs. */
 const pages = new Map<string, Awaited<ReturnType<typeof getCollection<'docs'>>>[number]>();
@@ -47,10 +20,24 @@ const page = (slug: string) => {
 	return entry;
 };
 
-const cards = PROJECTS.map((project) => ({ ...project, data: page(project.slug).data }));
+const FILTERS: [string, string][] = [
+	['all', t('projects.filterAll')],
+	['flarum', 'Flarum'],
+	['minecraft', 'Minecraft'],
+];
+
+const cards = TOPICS.filter((topic) => topic.projectFilter !== undefined).map((topic) => {
+	const slug = topic.link.replace(/\/$/, '');
+	const rawLinks = topicLinks(topic.items, locale);
+	const links: [string, string][] =
+		rawLinks.length === 1 && rawLinks[0][0] === rawLinks[0][1]
+			? [[t('projects.readDocs'), rawLinks[0][1]]]
+			: rawLinks;
+	return { filter: topic.projectFilter!, icon: topic.icon, links, data: page(slug).data };
+});
 
 // Every page not reachable from a project card is listed below, so new pages show up automatically.
-const covered = new Set(PROJECTS.flatMap(({ links }) => links.map(([, slug]) => slug)));
+const covered = new Set(cards.flatMap(({ links }) => links.map(([, slug]) => slug)));
 const otherPages = [...pages.entries()]
 	.filter(([slug, entry]) => slug !== '' && slug !== 'index' && !covered.has(slug) && entry.data.template !== 'splash')
 	.sort(([a], [b]) => a.localeCompare(b))
@@ -59,8 +46,8 @@ const otherPages = [...pages.entries()]
 
 <m3-project-grid class="not-content">
 	<div class="m3-projects-head" data-rise>
-		<h2 id="projects">Projects</h2>
-		<div class="m3-button-group" role="group" aria-label="Filter">
+		<h2 id="projects">{t('projects.heading')}</h2>
+		<div class="m3-button-group" role="group" aria-label={t('projects.filterLabel')}>
 			{
 				FILTERS.map(([value, label]) => (
 					<md-gb-button type="toggle" color="filled" size="sm" data-filter={value} selected={value === 'all' || undefined}>
@@ -93,7 +80,7 @@ const otherPages = [...pages.entries()]
 	{
 		otherPages.length > 0 && (
 			<>
-				<h2 id="more-pages" class="m3-more-pages-title" data-rise>More pages</h2>
+				<h2 id="more-pages" class="m3-more-pages-title" data-rise>{t('projects.morePages')}</h2>
 				<div class="list list-segmented m3-more-pages" data-rise>
 					{otherPages.map(({ href, title, description, badge }) => (
 						<a href={href} class="list-item ripple focus-ring-inner">
@@ -112,6 +99,7 @@ const otherPages = [...pages.entries()]
 </m3-project-grid>
 
 <script>
+	import '@material/web/labs/gb/components/card/md-gb-card.js';
 	import { singleSelect, withViewTransition } from '../scripts/motion';
 
 	class M3ProjectGrid extends HTMLElement {
