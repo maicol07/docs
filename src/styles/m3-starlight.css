@@ -496,6 +496,13 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	border-collapse: separate;
 	border-spacing: 0;
 }
+@media (max-width: 49.99rem) {
+	/* A table box can't scroll and widens the page; Starlight's scrollable block layout instead. */
+	.sl-markdown-content table {
+		display: block;
+		overflow-x: auto;
+	}
+}
 .sl-markdown-content :is(th, td) {
 	padding: 0.875rem 1.25rem;
 	border: 0;
