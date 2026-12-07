@@ -23,7 +23,7 @@ class ChangelogFetchError extends Error {}
 async function fetchText(url: string, attempts = 3): Promise<string> {
 	for (let attempt = 1; ; attempt++) {
 		try {
-			const response = await fetch(url);
+			const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
 			if (response.ok) return await response.text();
 			if (response.status < 500) throw new ChangelogFetchError(`${url} responded ${response.status}`);
 			if (attempt >= attempts) throw new ChangelogFetchError(`${url} responded ${response.status}`);
@@ -38,10 +38,14 @@ const changelogLoader: Loader = {
 	name: 'changelog-loader',
 	async load({ store, parseData, renderMarkdown, logger }) {
 		store.clear();
-		for (const project of PROJECTS) {
-			const source = CHANGELOG_SOURCES[project];
-			const markdown = source.startsWith('https://') ? await fetchText(source) : await readFile(source, 'utf8');
-			const releases = parseChangelog(markdown);
+		const loaded = await Promise.all(
+			PROJECTS.map(async (project) => {
+				const source = CHANGELOG_SOURCES[project];
+				const markdown = source.startsWith('https://') ? await fetchText(source) : await readFile(source, 'utf8');
+				return { project, releases: parseChangelog(markdown) };
+			}),
+		);
+		for (const { project, releases } of loaded) {
 			for (const [order, release] of releases.entries()) {
 				const id = `${project}/${release.version}`;
 				const data = await parseData({ id, data: { project, version: release.version, date: release.date, order } });
@@ -70,12 +74,30 @@ export const collections = {
 			}),
 		}),
 	}),
-	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({
+	i18n: defineCollection({
+		loader: i18nLoader(),
+		schema: i18nSchema({
 			extend: z.object({
 				'packagist.stable': z.string(),
 				'packagist.downloads': z.string(),
 				'packagist.unstable': z.string(),
 				'packagist.license': z.string(),
+				'hero.badge': z.string(),
+				'nav.sections': z.string(),
+				'nav.breadcrumb': z.string(),
+				'nav.docs': z.string(),
+				'nav.projects': z.string(),
+				'nav.language': z.string(),
+				'projects.heading': z.string(),
+				'projects.filterLabel': z.string(),
+				'projects.filterAll': z.string(),
+				'projects.readDocs': z.string(),
+				'projects.morePages': z.string(),
+				'footer.terms': z.string(),
+				'footer.privacy': z.string(),
+				'footer.billing': z.string(),
+				'changelog.latest': z.string(),
+				'changelog.showOlder': z.string(),
 			}),
 		}),
 	}),

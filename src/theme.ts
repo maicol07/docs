@@ -7,7 +7,7 @@ export const SEED_COLOR = 0xff1976d2;
  * Builds the `--md-sys-color-*` tokens from the seed as `light-dark()` pairs,
  * so the active theme follows `color-scheme` (set from Starlight's `data-theme`).
  */
-export function themeCss(): string {
+function buildThemeCss(): string {
 	const seed = Hct.fromInt(SEED_COLOR);
 	const light = new SchemeTonalSpot(seed, false, 0, '2025');
 	const dark = new SchemeTonalSpot(seed, true, 0, '2025');
@@ -23,3 +23,5 @@ export function themeCss(): string {
 	});
 	return `:root{${tokens.join('')}}`;
 }
+
+export const THEME_CSS = buildThemeCss();

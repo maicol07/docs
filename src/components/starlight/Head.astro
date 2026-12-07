@@ -1,6 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
-import { themeCss } from '../../theme';
+import { THEME_CSS } from '../../theme';
 
 /** Prerender same-site pages on hover/pointerdown so navigations (and their view transitions) are instant. */
 const speculationRules = {
@@ -14,7 +14,7 @@ const speculationRules = {
 ---
 
 <Default />
-<Fragment set:html={`<style>${themeCss()}</style>`} />
+<style is:inline set:html={THEME_CSS}></style>
 <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
 <script>
 	import '../../scripts/material';
