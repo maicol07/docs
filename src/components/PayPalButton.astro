@@ -6,9 +6,22 @@ interface Props {
   product: string;
 }
 const { planId, product } = Astro.props;
+const t = Astro.locals.t;
+const messages = {
+  successTitle: t('payment.successTitle'),
+  errorTitle: t('payment.errorTitle'),
+  error: t('payment.error'),
+  subscribed: t('payment.subscribed'),
+  subscribedMonth: t('payment.subscribedMonth'),
+  subscribedYear: t('payment.subscribedYear'),
+  // The transaction ID is only known in the browser: keep a placeholder for the script.
+  approved: t('payment.approved', { product, transactionId: '{transactionId}' }),
+  instructions: t('payment.instructions'),
+  unavailable: t('payment.unavailable'),
+};
 ---
 
-<div class="paypal-button" data-plan-id={planId} data-product={product}></div>
+<div class="paypal-button" data-plan-id={planId} data-messages={JSON.stringify(messages)}></div>
 
 <script>
   import '@material/web/dialog/dialog.js';
@@ -17,9 +30,19 @@ const { planId, product } = Astro.props;
 
   // Public client ID (not a secret)
   const CLIENT_ID = 'AcAuyiGwc51zR5KhP99xpkwEu3DuCjQYNhOCKV7_yJTTqcJPOc1HzAL_QO69K_oGSt4C02xtbZLRNqxK';
-  const INSTRUCTIONS =
-    'Send an email to webmaster@maicol07.it including the transaction ID and your email address and wait for a maximum of 24 hrs to get instructions.';
-  const VALID_PERIODS = new Set(['month', 'year']);
+
+  interface Messages {
+    successTitle: string;
+    errorTitle: string;
+    error: string;
+    subscribed: string;
+    subscribedMonth: string;
+    subscribedYear: string;
+    approved: string;
+    instructions: string;
+    unavailable: string;
+  }
+  const messagesOf = (el: HTMLElement): Messages => JSON.parse(el.dataset.messages!) as Messages;
 
   function showResult(title: string, message: string): void {
     const dialog = document.createElement('md-dialog') as MdDialog;
@@ -41,29 +64,30 @@ const { planId, product } = Astro.props;
     void dialog.show();
   }
 
-  const failure = (): void =>
-    showResult('Payment error!', 'There was an error on your payment, please try again or contact the developer.');
+  const failure = ({ errorTitle, error }: Messages): void => showResult(errorTitle, error);
 
   async function init(): Promise<void> {
+    const containers = [...document.querySelectorAll<HTMLElement>('.paypal-button')];
+    if (containers.length === 0) return;
+
     // Stripe Payment Links redirect back with ?payment_success=true|false&period=month|year
     const params = new URLSearchParams(location.search);
     const status = params.get('payment_success');
-    const rawPeriod = params.get('period');
-    const period = rawPeriod && VALID_PERIODS.has(rawPeriod) ? rawPeriod : null;
+    const period = params.get('period');
     if (status === 'true' || status === 'false') {
+      const messages = messagesOf(containers[0]);
       if (status === 'true') {
-        showResult('Success!', `You have successfully subscribed${period ? ` for 1 ${period}` : ''}. ${INSTRUCTIONS}`);
+        const subscribed =
+          period === 'month' ? messages.subscribedMonth : period === 'year' ? messages.subscribedYear : messages.subscribed;
+        showResult(messages.successTitle, `${subscribed} ${messages.instructions}`);
       } else {
-        failure();
+        failure(messages);
       }
       params.delete('payment_success');
       params.delete('period');
       const query = params.toString();
       history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
     }
-
-    const containers = [...document.querySelectorAll<HTMLElement>('.paypal-button')];
-    if (containers.length === 0) return;
 
     // Defer external SDK load until any PayPal button approaches the viewport.
     await new Promise<void>((resolve) => {
@@ -83,25 +107,24 @@ const { planId, product } = Astro.props;
       if (!paypal?.Buttons) throw new Error('PayPal SDK unavailable');
       await Promise.all(
         containers.map((el) => {
-          const { planId, product } = el.dataset as { planId: string; product: string };
+          const { planId } = el.dataset as { planId: string };
+          const messages = messagesOf(el);
           return paypal
             .Buttons!({
               style: { layout: 'horizontal', shape: 'pill', label: 'subscribe', height: 40, tagline: false },
               createSubscription: (_data, actions) => actions.subscription.create({ plan_id: planId }),
               onApprove: async (data) => {
-                showResult(
-                  'Success!',
-                  `You have successfully subscribed to ${product}. Transaction ID: ${data.subscriptionID}. ${INSTRUCTIONS}`,
-                );
+                const approved = messages.approved.replace('{transactionId}', () => String(data.subscriptionID));
+                showResult(messages.successTitle, `${approved} ${messages.instructions}`);
               },
-              onError: failure,
+              onError: () => failure(messages),
             })
             .render(el);
         }),
       );
     } catch {
       for (const el of containers) {
-        if (el.childElementCount === 0) el.textContent = 'PayPal unavailable';
+        if (el.childElementCount === 0) el.textContent = messagesOf(el).unavailable;
       }
     }
   }

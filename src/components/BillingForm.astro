@@ -1,11 +1,15 @@
+---
+const t = Astro.locals.t;
+---
+
 <form action="https://lv.maicol07.it/stripe-portal.php" method="POST" class="m3-billing-form">
 	<md-filled-text-field
-		label="Subscription ID"
+		label={t('billing.subscriptionId')}
 		name="sub_id"
 		required
-		supporting-text="Your subscription ID you got when you subscribed"
+		supporting-text={t('billing.subscriptionIdHint')}
 	></md-filled-text-field>
-	<md-gb-button type="submit" color="filled" size="md">Manage billing</md-gb-button>
+	<md-gb-button type="submit" color="filled" size="md">{t('billing.manage')}</md-gb-button>
 </form>
 
 <script>

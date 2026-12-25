@@ -19,5 +19,18 @@
 	"footer.privacy": "Privacy",
 	"footer.billing": "Billing",
 	"changelog.latest": "Latest",
-	"changelog.showOlder": "Show {{count}} older versions"
+	"changelog.showOlder": "Show {{count}} older versions",
+	"footer.builtWith": "Built with Material Web",
+	"billing.subscriptionId": "Subscription ID",
+	"billing.subscriptionIdHint": "Your subscription ID you got when you subscribed",
+	"billing.manage": "Manage billing",
+	"payment.successTitle": "Success!",
+	"payment.errorTitle": "Payment error!",
+	"payment.error": "There was an error on your payment, please try again or contact the developer.",
+	"payment.subscribed": "You have successfully subscribed.",
+	"payment.subscribedMonth": "You have successfully subscribed for 1 month.",
+	"payment.subscribedYear": "You have successfully subscribed for 1 year.",
+	"payment.approved": "You have successfully subscribed to {{product}}. Transaction ID: {{transactionId}}.",
+	"payment.instructions": "Send an email to webmaster@maicol07.it including the transaction ID and your email address and wait for a maximum of 24 hrs to get instructions.",
+	"payment.unavailable": "PayPal unavailable"
 }

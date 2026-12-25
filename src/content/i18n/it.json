@@ -19,5 +19,18 @@
 	"footer.privacy": "Privacy",
 	"footer.billing": "Fatturazione",
 	"changelog.latest": "Ultima",
-	"changelog.showOlder": "Mostra altre {{count}} versioni"
+	"changelog.showOlder": "Mostra altre {{count}} versioni",
+	"footer.builtWith": "Realizzato con Material Web",
+	"billing.subscriptionId": "ID abbonamento",
+	"billing.subscriptionIdHint": "L'ID abbonamento che hai ricevuto al momento dell'iscrizione",
+	"billing.manage": "Gestisci fatturazione",
+	"payment.successTitle": "Operazione riuscita!",
+	"payment.errorTitle": "Errore di pagamento!",
+	"payment.error": "Si è verificato un errore durante il pagamento: riprova o contatta lo sviluppatore.",
+	"payment.subscribed": "Abbonamento attivato correttamente.",
+	"payment.subscribedMonth": "Abbonamento di 1 mese attivato correttamente.",
+	"payment.subscribedYear": "Abbonamento di 1 anno attivato correttamente.",
+	"payment.approved": "Abbonamento a {{product}} attivato correttamente. ID transazione: {{transactionId}}.",
+	"payment.instructions": "Invia un'email a webmaster@maicol07.it indicando l'ID transazione e il tuo indirizzo email: riceverai le istruzioni entro 24 ore.",
+	"payment.unavailable": "PayPal non disponibile"
 }
