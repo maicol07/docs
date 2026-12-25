@@ -54,7 +54,7 @@ bun run preview  # serve the build
 ## 🗂️ Project structure
 
 ```text
-├── astro.config.mjs            # sidebar topics, locales, legacy redirects
+├── astro.config.mjs            # Starlight setup, legacy redirects
 ├── public/                     # static assets and screenshots
 └── src/
     ├── changelogs/             # local changelogs + parser
@@ -63,14 +63,15 @@ bun run preview  # serve the build
     │   ├── en/                 # English pages (source language)
     │   └── it/                 # translations from Crowdin
     ├── content.config.ts       # collections and changelog sources
-    └── styles/                 # Material 3 theme
+    ├── styles/                 # Material 3 theme
+    └── topics.mjs              # sidebar topics and home project cards
 ```
 
 <details>
 <summary><b>➕ Adding a page</b></summary>
 
 1. Create the Markdown/MDX file under `src/content/docs/en/`.
-2. Add it to the matching topic in the `starlightSidebarTopics` config in `astro.config.mjs`.
+2. Add it to the matching topic in `TOPICS` in `src/topics.mjs`.
 
 </details>
 

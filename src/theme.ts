@@ -1,7 +1,7 @@
 import { Hct, hexFromArgb, MaterialDynamicColors, SchemeTonalSpot } from '@material/material-color-utilities';
 
 /** Brand seed color: the single source of the M3 palette. */
-export const SEED_COLOR = 0xff1976d2;
+const SEED_COLOR = 0xff1976d2;
 
 /**
  * Builds the `--md-sys-color-*` tokens from the seed as `light-dark()` pairs,

@@ -68,9 +68,6 @@ export const TOPICS = [
 	},
 ];
 
-/** Config passed directly to `starlightSidebarTopics` (without extra project metadata). */
-export const SIDEBAR_TOPICS = TOPICS.map(({ projectFilter: _, ...topic }) => topic);
-
 /**
  * Extracts localized `[label, slug]` pairs from a topic's sidebar items for project card links.
  * @param {SidebarEntry[]} entries

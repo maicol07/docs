@@ -6,7 +6,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { LOCALES } from './src/locales.mjs';
-import { SIDEBAR_TOPICS } from './src/topics.mjs';
+import { TOPICS } from './src/topics.mjs';
 import { cssModuleScripts } from './src/vite-css-module-scripts.mjs';
 import { legalSections } from './src/legal-sections.mjs';
 import { m3CopyButton } from './src/ec-copy-button.mjs';
@@ -94,7 +94,7 @@ export default defineConfig({
 					exclude: ['#changelog'],
 				}),
 				starlightSidebarTopics(
-					SIDEBAR_TOPICS,
+					TOPICS,
 					// The home page is a splash page without a topic.
 					{ exclude: ['/en', '/it'] },
 				),

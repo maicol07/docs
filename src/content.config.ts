@@ -25,8 +25,7 @@ async function fetchText(url: string, attempts = 3): Promise<string> {
 		try {
 			const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
 			if (response.ok) return await response.text();
-			if (response.status < 500) throw new ChangelogFetchError(`${url} responded ${response.status}`);
-			if (attempt >= attempts) throw new ChangelogFetchError(`${url} responded ${response.status}`);
+			if (response.status < 500 || attempt >= attempts) throw new ChangelogFetchError(`${url} responded ${response.status}`);
 		} catch (error) {
 			if (error instanceof ChangelogFetchError || attempt >= attempts) throw error;
 		}
