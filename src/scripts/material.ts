@@ -14,9 +14,9 @@ for (const item of document.querySelectorAll<HTMLElement>('.list-item:not(.list-
 	setupListItem(item);
 }
 
-// gb menu items have no href: navigate on activation (click also fires for Enter/Space).
+// gb menu items and navigation tabs have no href: navigate on activation (click also fires for Enter/Space).
 document.addEventListener('click', (event) => {
-	const item = (event.target as Element | null)?.closest<HTMLElement>('md-gb-menu-item[data-href]');
+	const item = (event.target as Element | null)?.closest<HTMLElement>(':is(md-gb-menu-item, md-navigation-tab)[data-href]');
 	if (item?.dataset.href) location.assign(item.dataset.href);
 });
 

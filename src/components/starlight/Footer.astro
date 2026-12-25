@@ -87,11 +87,6 @@ const isHome = entry.data.template === 'splash';
 			const sidebar = document.getElementById('starlight__sidebar');
 			if (docsTab && docsMenu) bindMenu(docsMenu, docsTab);
 			else if (docsTab && sidebar) bindPopoverToggle(sidebar, docsTab);
-
-			const projectsTab = this.querySelector<HTMLElement>('md-navigation-tab[data-action="projects"]');
-			projectsTab?.addEventListener('click', () => {
-				if (projectsTab.dataset.href) location.assign(projectsTab.dataset.href);
-			});
 		}
 	}
 	customElements.define('m3-bottom-nav', M3BottomNav);
