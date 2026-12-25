@@ -654,6 +654,16 @@ m3-theme-toggle:not([data-pref='dark']) .m3-theme-icon-dark {
 	align-self: flex-start;
 }
 
+/* Without JS the "older versions" button can't work: show every release instead. */
+@media (scripting: none) {
+	.m3-release[hidden] {
+		display: block;
+	}
+	.m3-changelog-more {
+		display: none;
+	}
+}
+
 /* ---------- Table of contents ---------- */
 .right-sidebar {
 	border-inline-start: 0;
