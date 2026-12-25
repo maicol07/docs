@@ -24,7 +24,7 @@ Other installation methods *may* be possible, but are not suggested and they won
 - **Guzzle 6 will be supported during until its EOL. [Guzzle Version Guidance](https://github.com/guzzle/guzzle#version-guidance)** (support dropped from 1.3)
 #### Since 1.1.1
 - **If you use Laravel 6 you won't be able to run PHPUnit tests**
-- **<i class="mdi mdi-laravel"></i> Laravel 6 & 7 will be supported until Laravel won't supports them anymore with security fixes. [Laravel Support Policy](https://laravel.com/docs/8.x/releases#support-policy)** (support dropped from 1.3)
+- **Laravel 6 & 7 will be supported until Laravel won't supports them anymore with security fixes. [Laravel Support Policy](https://laravel.com/docs/8.x/releases#support-policy)** (support dropped from 1.3)
 
 
 ## Configuration
