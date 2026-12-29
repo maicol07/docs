@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/logo.svg" width="96" alt="maicol07 logo" />
+<img src="public/logo-docs.svg" width="96" alt="Maicol07 Docs logo" />
 
 # Maicol07 Docs
 
